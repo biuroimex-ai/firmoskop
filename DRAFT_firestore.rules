@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default-deny catch-all rule as a Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // Global helper definitions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    
+    // Rules for user subcollections
+    match /users/{userId} {
+      // The user can read and write their own profile/doc
+      allow read, write: if isOwner(userId);
+      
+      match /companies/{companyId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /cases/{caseId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /events/{eventId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /resolutions/{resolutionId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /meetings/{meetingId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /poas/{poaId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /duties/{dutyId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}

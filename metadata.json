@@ -1,0 +1,6 @@
+{
+  "name": "Firmoskop — monitoring aktywów firmy",
+  "description": "Firmoskop (firmoskop.com): spółki, dokumenty, polisy, przeglądy i sprawy urzędowe firmy w jednym miejscu, z terminami.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

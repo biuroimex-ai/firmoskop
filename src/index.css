@@ -1,0 +1,51 @@
+/* K1: bez czcionek z Google Fonts — przy otwarciu aplikacji nic nie jest pobierane z serwerów Google; używane są czcionki systemowe */
+@import "tailwindcss";
+
+/* S4: wariant dark: sterowany przełącznikiem aplikacji (klasa .dark na <html>), a nie motywem systemu */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* S3: paleta Firmoskop wg e-investceo.pl — nadpisuje akcenty: amber (tryb ciemny) i indigo (tryb jasny) */
+  --color-amber-50: #EAF6FD;
+  --color-amber-100: #D2ECFA;
+  --color-amber-200: #A9DAF6;
+  --color-amber-300: #7CC6F5;
+  --color-amber-400: #2EA3F2;
+  --color-amber-500: #0A8FD0;
+  --color-amber-600: #0379B8;
+  --color-amber-700: #02569A;
+  --color-amber-800: #003E7C;
+  --color-amber-900: #002F63;
+  --color-amber-950: #001F42;
+  --color-indigo-50: #EAF5FC;
+  --color-indigo-100: #D3EAF8;
+  --color-indigo-150: #BFE0F5;
+  --color-indigo-200: #A8D6F3;
+  --color-indigo-300: #7CC6F5;
+  --color-indigo-400: #049FE3;
+  --color-indigo-450: #0584D0;
+  --color-indigo-500: #0369B0;
+  --color-indigo-550: #035FA6;
+  --color-indigo-600: #02569A;
+  --color-indigo-650: #024C8C;
+  --color-indigo-700: #003E7C;
+  --color-indigo-750: #013670;
+  --color-indigo-800: #002F63;
+  --color-indigo-900: #00244D;
+  --color-indigo-950: #001833;
+}
+
+/* Custom CSS to hide scrollbars for fluid horizontal elements */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* M1: zapobiega poziomemu scrollowi na wąskich ekranach */
+html, body, #root { max-width: 100%; overflow-x: hidden; }

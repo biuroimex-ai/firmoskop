@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "company": {
+      "title": "Company",
+      "description": "Represents a company managed by the user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "krs": { "type": "string" },
+        "nip": { "type": "string" },
+        "regon": { "type": "string" },
+        "address": { "type": "string" },
+        "status": { "type": "string", "enum": ["Aktywna", "W likwidacji", "Zawieszona"] },
+        "shareholders": { "type": "array" },
+        "board": { "type": "array" },
+        "documents": { "type": "array" }
+      },
+      "required": ["id", "name", "status"]
+    },
+    "case": {
+      "title": "Case",
+      "description": "Represents a legal administrative case under KPA.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "company_id": { "type": "string" },
+        "title": { "type": "string" },
+        "authority_name": { "type": "string" },
+        "case_type": { "type": "string" },
+        "status": { "type": "string", "enum": ["w toku", "czeka na użytkownika", "czeka na urząd", "urząd się spóźnia", "zakończona"] },
+        "rule_code": { "type": "string", "enum": ["ogolny", "skomplikowany", "odwolawczy"] },
+        "filing_date": { "type": "string" },
+        "effective_date": { "type": "string" },
+        "deadline_date": { "type": "string" },
+        "is_overdue_by_authority": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "signature": { "type": "string" },
+        "delivery_channel": { "type": "string", "enum": ["papier", "ePUAP", "e-Doręczenia"] }
+      },
+      "required": ["id", "company_id", "title", "status", "rule_code"]
+    },
+    "timelineEvent": {
+      "title": "TimelineEvent",
+      "description": "Represents an event on a case timeline.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "case_id": { "type": "string" },
+        "event_type": { "type": "string" },
+        "event_date": { "type": "string" },
+        "source_channel": { "type": "string" },
+        "legal_effect": { "type": "string", "enum": ["zawieszenie", "reset", "brak"] },
+        "notes": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "legal_basis": { "type": "string" }
+      },
+      "required": ["id", "case_id", "event_type", "event_date", "legal_effect", "legal_basis"]
+    },
+    "resolution": {
+      "title": "Resolution",
+      "description": "Represents a resolution drafted or passed for a company.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "company_id": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "meeting_date": { "type": "string" },
+        "status": { "type": "string", "enum": ["szkic", "przyjęta", "odrzucona"] },
+        "votes_for": { "type": "number" },
+        "votes_against": { "type": "number" },
+        "abstained": { "type": "number" },
+        "type": { "type": "string", "enum": ["Zarządu", "Zgromadzenia Wspólników"] },
+        "sign_date": { "type": "string" }
+      },
+      "required": ["id", "company_id", "title", "status", "type"]
+    },
+    "meeting": {
+      "title": "Meeting",
+      "description": "Represents a corporate meeting scheduled or held.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "company_id": { "type": "string" },
+        "title": { "type": "string" },
+        "meeting_date": { "type": "string" },
+        "agenda": { "type": "array" },
+        "status": { "type": "string", "enum": ["planowane", "odbyte", "odwołane"] },
+        "attendance_list": { "type": "array" },
+        "minutes": { "type": "string" }
+      },
+      "required": ["id", "company_id", "title", "status"]
+    },
+    "powerOfAttorney": {
+      "title": "PowerOfAttorney",
+      "description": "Represents a power of attorney registered for a company.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "company_id": { "type": "string" },
+        "name": { "type": "string" },
+        "appointee": { "type": "string" },
+        "scope": { "type": "string" },
+        "valid_from": { "type": "string" },
+        "valid_to": { "type": "string" },
+        "status": { "type": "string", "enum": ["Aktywne", "Wygasłe", "Odwołane"] }
+      },
+      "required": ["id", "company_id", "name", "appointee", "status"]
+    },
+    "cyclicalDuty": {
+      "title": "CyclicalDuty",
+      "description": "Represents a recurring statutory duty.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "company_id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["Sprawozdanie Finansowe", "Podatki", "Ubezpieczenia", "Inne"] },
+        "due_date": { "type": "string" },
+        "status": { "type": "string", "enum": ["Oczekuje", "Zrobione", "Przeterminowane"] },
+        "frequency": { "type": "string" }
+      },
+      "required": ["id", "company_id", "title", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/companies/{companyId}": {
+      "schema": "company",
+      "description": "List of companies owned/managed by a specific user."
+    },
+    "/users/{userId}/cases/{caseId}": {
+      "schema": "case",
+      "description": "List of administrative legal cases filed by companies for a specific user."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": "timelineEvent",
+      "description": "Timeline events of KPA cases for a specific user."
+    },
+    "/users/{userId}/resolutions/{resolutionId}": {
+      "schema": "resolution",
+      "description": "Resolutions for companies under a specific user."
+    },
+    "/users/{userId}/meetings/{meetingId}": {
+      "schema": "meeting",
+      "description": "Meetings of shareholders or board members under a specific user."
+    },
+    "/users/{userId}/poas/{poaId}": {
+      "schema": "powerOfAttorney",
+      "description": "Powers of attorney under a specific user."
+    },
+    "/users/{userId}/duties/{dutyId}": {
+      "schema": "cyclicalDuty",
+      "description": "Cyclical statutory duties under a specific user."
+    }
+  }
+}
