@@ -29,7 +29,7 @@ import {
 import Sidebar from './components/Sidebar';
 import { RoleAccessBanner, RolesMatrix } from './components/RoleAccess';
 import DeviceAndPrivacy from './components/DeviceAndPrivacy';
-import { NoticeHost } from './components/AppDialog';
+import { NoticeHost, showNotice } from './components/AppDialog';
 import { LegalHost } from './components/LegalDialog';
 import GettingStarted from './components/GettingStarted';
 import AppTour from './components/AppTour';
@@ -56,6 +56,9 @@ import Login from './components/Login';
 import { SecurityKeyGate, SecurityKeySettings } from './components/SecurityKey';
 import { isSecondFactorRequired, isSessionVerified, clearAllSessions } from './utils/webauthn';
 import WelcomeCard from './components/WelcomeCard';
+// S16: plany Start / Pro
+import { usePlan, lockReason, canUseRoles, companyLimit } from './utils/plans';
+import { TrialBanner, PlanLockScreen, PlanSettings } from './components/PlanGate';
 import { Loader2, Menu } from 'lucide-react';
 
 export default function App() {
@@ -95,6 +98,19 @@ export default function App() {
   const [isDarkMode, setIsDarkMode] = useState<boolean>(true);
   // M1: stan wysuwanego menu na mobile/tablet
   const [isMobileNavOpen, setIsMobileNavOpen] = useState<boolean>(false);
+
+  // S16: plan użytkownika (okres próbny / Start / Pro / wygasły) i blokada modułów spoza planu
+  const planState = usePlan(user, isLocalMode());
+  const planLock = lockReason(planState.plan, activeTab);
+  const openPlans = () => {
+    setActiveTab('settings');
+    setIsMobileNavOpen(false);
+    setTimeout(() => document.getElementById('plan-i-platnosci')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  };
+  // S16: role i wielu użytkowników tylko w planie Pro — w Start zawsze Właściciel / Zarząd
+  useEffect(() => {
+    if (!canUseRoles(planState.plan) && currentRole !== 'zarząd') setCurrentRole('zarząd');
+  }, [planState.plan, currentRole]);
 
   // S5: po zmianie roli moduł bez dostępu przełącza się na Dashboard
   useEffect(() => {
@@ -290,6 +306,12 @@ export default function App() {
   // Handlers dla Spółek
   const addNewCompany = async (co: Company) => {
     if (!user) return;
+    // S16: limit spółek w planie Start (dotyczy tylko dodawania nowych spółek)
+    const isNewCompany = !companies.some((c) => c.id === co.id);
+    if (isNewCompany && activeCompanies.length >= companyLimit(planState.plan)) {
+      showNotice('Limit planu Start', 'Plan Start obejmuje do 2 spółek. Aby dodać kolejną, przejdź na plan Pro (Ustawienia → Plan i płatności).');
+      return;
+    }
     const path = `users/${user.uid}/companies/${co.id}`;
     await setDoc(doc(db, 'users', user.uid, 'companies', co.id), co).catch((err) => {
       handleFirestoreError(err, OperationType.CREATE, path);
@@ -588,6 +610,7 @@ export default function App() {
         isDarkMode={isDarkMode}
         setIsDarkMode={setIsDarkMode}
         isMobileNavOpen={isMobileNavOpen}
+        plan={planState.plan}
       />
 
       {/* Main Sandbox Container */}
@@ -626,6 +649,12 @@ export default function App() {
 
           {/* S5: baner trybu podglądu dla roli bez prawa edycji */}
           <RoleAccessBanner role={currentRole} module={activeTab} isDarkMode={isDarkMode} />
+
+          {/* S16: okres próbny i blokada modułów spoza planu */}
+          <TrialBanner planState={planState} isDarkMode={isDarkMode} onOpenPlans={openPlans} />
+          {planLock && (
+            <PlanLockScreen reason={planLock} moduleId={activeTab} isDarkMode={isDarkMode} user={isLocalMode() ? null : user} isLocal={isLocalMode()} onOpenPlans={openPlans} />
+          )}
           
           {activeTab === 'dashboard' && (
             <>
@@ -658,7 +687,7 @@ export default function App() {
             </>
           )}
 
-          {activeTab === 'companies' && (
+          {activeTab === 'companies' && !planLock && (
             <CompanyManager
               companies={activeCompanies}
               selectedCompanyId={selectedCompanyId}
@@ -670,7 +699,7 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'cases' && (
+          {activeTab === 'cases' && !planLock && (
             <CaseManager
               companies={activeCompanies}
               cases={nonDeletedCases}
@@ -688,7 +717,7 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'corpgov' && (
+          {activeTab === 'corpgov' && !planLock && (
             <CorporateGov
               companies={activeCompanies}
               resolutions={resolutions}
@@ -707,7 +736,7 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'calendar' && (
+          {activeTab === 'calendar' && !planLock && (
             <CalendarView
               companies={activeCompanies}
               cases={nonDeletedCases}
@@ -718,7 +747,7 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'templates' && (
+          {activeTab === 'templates' && !planLock && (
             <TemplatesView
               isDarkMode={isDarkMode}
               companies={activeCompanies}
@@ -738,23 +767,28 @@ export default function App() {
             />
           )}
 
+          {/* S16: plan i płatności */}
+          {activeTab === 'settings' && (
+            <PlanSettings planState={planState} user={isLocalMode() ? null : user} isLocal={isLocalMode()} isDarkMode={isDarkMode} />
+          )}
+
           {/* S9: dokumenty i skany — OCR, folder context, kody QR */}
-          {activeTab === 'documents' && (
+          {activeTab === 'documents' && !planLock && (
             <DocumentsView isDarkMode={isDarkMode} companies={activeCompanies} />
           )}
 
           {/* S11: ubezpieczenia i przeglądy */}
-          {activeTab === 'compliance' && (
+          {activeTab === 'compliance' && !planLock && (
             <ComplianceView isDarkMode={isDarkMode} companies={activeCompanies} testDateStr={testDateStr} saveCompany={addNewCompany} />
           )}
 
           {/* S12: e-notariusz */}
-          {activeTab === 'notary' && (
+          {activeTab === 'notary' && !planLock && (
             <NotaryView isDarkMode={isDarkMode} companies={activeCompanies} testDateStr={testDateStr} saveCompany={addNewCompany} />
           )}
 
           {/* S14: podpis i e-Doręczenia */}
-          {activeTab === 'signing' && (
+          {activeTab === 'signing' && !planLock && (
             <SigningView isDarkMode={isDarkMode} cases={nonDeletedCases} />
           )}
 

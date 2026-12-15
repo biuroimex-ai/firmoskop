@@ -30,6 +30,9 @@ import { ROLES, canView } from '../utils/roles';
 import { auth } from '../utils/firebase';
 import { signOut } from 'firebase/auth';
 import { isLocalMode, setStorageMode } from '../utils/dataStore';
+// S16: oznaczenie modułów spoza planu i blokada symulatora ról w planie Start
+import { PlanId, lockReason, canUseRoles } from '../utils/plans';
+import { ProBadge } from './PlanGate';
 
 interface SidebarProps {
   activeTab: string;
@@ -41,6 +44,7 @@ interface SidebarProps {
   isDarkMode: boolean;
   setIsDarkMode: (dark: boolean) => void;
   isMobileNavOpen?: boolean; // M1
+  plan?: PlanId; // S16
 }
 
 // S5: lista ról pochodzi z jednej macierzy uprawnień (src/utils/roles.ts)
@@ -56,7 +60,9 @@ export default function Sidebar({
   isDarkMode,
   setIsDarkMode,
   isMobileNavOpen = false,
+  plan = 'pro',
 }: SidebarProps) {
+  const rolesAllowed = canUseRoles(plan);
   // Mobile: narzędzia (rola, data KPA, motyw) zwinięte, aby zostało jak najwięcej miejsca na menu
   const [toolsOpen, setToolsOpen] = useState(false);
   useEffect(() => {
@@ -102,12 +108,14 @@ export default function Sidebar({
       <div id="eisma-nav-tools-a" className={`${toolsOpen ? 'block' : 'hidden'} lg:block order-3 lg:order-none px-4 py-3 lg:py-4 border-b shrink-0 ${isDarkMode ? 'border-white/10 bg-[#111111]' : 'border-slate-200 bg-[#f3f4f6]'}`}>
         <label className={`block text-[11px] font-semibold tracking-wider uppercase mb-2 ${isDarkMode ? 'text-zinc-400' : 'text-slate-600'}`}>
           <span className="flex items-center gap-1">
-            <UserCheck className="w-3 h-3 text-amber-500" /> Symulator Roli
+            <UserCheck className="w-3 h-3 text-amber-500" /> Symulator Roli {!rolesAllowed && <ProBadge className="ml-1" />}
           </span>
         </label>
         <select
           value={currentRole}
           onChange={(e) => setCurrentRole(e.target.value as UserRole)}
+          disabled={!rolesAllowed}
+          title={rolesAllowed ? undefined : 'Role i wielu użytkowników są dostępne w planie Pro'}
           className={`w-full text-xs rounded-md p-2 outline-none focus:ring-1 border font-medium ${
             isDarkMode 
               ? 'bg-zinc-900 border-white/10 text-white focus:ring-amber-500' 
@@ -167,6 +175,9 @@ export default function Sidebar({
             >
               <Icon className={`w-4 h-4 shrink-0 ${isActive ? (isDarkMode ? 'text-amber-500' : 'text-white') : (isDarkMode ? 'text-slate-400' : 'text-[#4b5563]')}`} />
               <span className="truncate">{item.name}</span>
+              {lockReason(plan, item.id) && (
+                <ProBadge className="ml-auto shrink-0" label={lockReason(plan, item.id) === 'pro' ? 'PRO' : 'PLAN'} />
+              )}
             </button>
           );
         })}

@@ -16,6 +16,13 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
     
+    // S16: plan subskrypcji (Start/Pro) — użytkownik tylko czyta swój plan;
+    // zapis wyłącznie przez administratora (konsola Firebase) lub serwer (Stripe webhook).
+    match /subscriptions/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if false;
+    }
+
     // Rules for user subcollections
     match /users/{userId} {
       // The user can read and write their own profile/doc
