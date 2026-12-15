@@ -53,6 +53,7 @@ import { auth, db, handleFirestoreError, OperationType } from './utils/firebase'
 // S8b: warstwa danych z trybem chmurowym (Firestore) i wyłącznie lokalnym
 import { collection, onSnapshot, setDoc, doc, deleteDoc, getDocs, isLocalMode, LOCAL_UID, setStorageMode } from './utils/dataStore';
 import Login from './components/Login';
+import Landing from './components/Landing'; // S17: publiczna strona startowa
 import { SecurityKeyGate, SecurityKeySettings } from './components/SecurityKey';
 import { isSecondFactorRequired, isSessionVerified, clearAllSessions } from './utils/webauthn';
 import WelcomeCard from './components/WelcomeCard';
@@ -98,6 +99,17 @@ export default function App() {
   const [isDarkMode, setIsDarkMode] = useState<boolean>(true);
   // M1: stan wysuwanego menu na mobile/tablet
   const [isMobileNavOpen, setIsMobileNavOpen] = useState<boolean>(false);
+
+  // S17: niezalogowany gość widzi stronę startową; kto już korzystał z aplikacji — od razu logowanie
+  const [publicView, setPublicView] = useState<'landing' | 'login' | 'register'>(() => {
+    try {
+      if (window.location.hash === '#logowanie') return 'login';
+      return localStorage.getItem('eisma_seen_app') ? 'login' : 'landing';
+    } catch { return 'landing'; }
+  });
+  useEffect(() => {
+    if (user) { try { localStorage.setItem('eisma_seen_app', '1'); } catch { /* brak dostępu do pamięci */ } }
+  }, [user]);
 
   // S16: plan użytkownika (okres próbny / Start / Pro / wygasły) i blokada modułów spoza planu
   const planState = usePlan(user, isLocalMode());
@@ -542,7 +554,21 @@ export default function App() {
 
   // Wymóg logowania
   if (!user) {
-    return <Login isDarkMode={isDarkMode} />;
+    if (publicView === 'landing') {
+      return <Landing isDarkMode={isDarkMode} onLogin={() => setPublicView('login')} onRegister={() => setPublicView('register')} />;
+    }
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setPublicView('landing')}
+          className={'fixed top-3 left-3 z-50 rounded-lg px-3 py-2 text-sm font-medium ' + (isDarkMode ? 'text-slate-300 hover:bg-white/10' : 'text-slate-700 hover:bg-black/5')}
+        >
+          ← Strona główna
+        </button>
+        <Login key={publicView} isDarkMode={isDarkMode} initialRegister={publicView === 'register'} />
+      </>
+    );
   }
 
   // S13: drugi składnik — klucz sprzętowy (YubiKey), jeśli włączony na tym urządzeniu

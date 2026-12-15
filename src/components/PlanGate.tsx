@@ -188,7 +188,7 @@ export function PlanSettings({ planState, user, isLocal, isDarkMode }: { planSta
         <PriceNote isDarkMode={isDarkMode} />
         {!isLocal && (
           <p className={cx('text-xs', muted(isDarkMode))}>
-            W okresie pilotażowym dostęp aktywujemy ręcznie w ciągu 24 godzin od płatności. Płacisz kartą, Google Pay, Apple Pay lub PayPal.
+            W okresie pilotażowym dostęp aktywujemy ręcznie w ciągu 24 godzin od płatności. Płacisz kartą, Google Pay lub Apple Pay.
           </p>
         )}
         {paid && CUSTOMER_PORTAL_URL && (

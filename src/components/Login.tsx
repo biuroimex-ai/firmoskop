@@ -8,12 +8,13 @@ import { LegalHost, LegalLinks } from './LegalDialog';
 
 interface LoginProps {
   isDarkMode: boolean;
+  initialRegister?: boolean; // S17: wejście ze strony startowej („Wypróbuj 14 dni”)
 }
 
-export default function Login({ isDarkMode }: LoginProps) {
+export default function Login({ isDarkMode, initialRegister = false }: LoginProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isRegistering, setIsRegistering] = useState(false);
+  const [isRegistering, setIsRegistering] = useState(initialRegister);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);

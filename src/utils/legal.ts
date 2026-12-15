@@ -4,9 +4,9 @@
 
 export const LEGAL_DRAFT = true;
 export const LEGAL_VERSION = 'Projekt z 5 grudnia 2026 r.';
-export const CONTACT_EMAIL = '[E-MAIL KONTAKTOWY]';
+export const CONTACT_EMAIL = 'kontakt@firmoskop.com';
 
-const PROVIDER = '[NAZWA USŁUGODAWCY], [ADRES], NIP [NIP], [REGON/KRS]';
+const PROVIDER = 'IMEX BUSINESS spółka z ograniczoną odpowiedzialnością, ul. Szerocka 14, 44-266 Świerklany, NIP 9880293877, KRS 0000456956';
 
 export type LegalDocKey = 'privacy' | 'terms';
 
@@ -38,7 +38,7 @@ Usługodawcą aplikacji Firmoskop (firmoskop.com) jest ${PROVIDER}. Kontakt w sp
 Dane osób trzecich wprowadzane przez użytkownika (wspólnicy, członkowie zarządu, pracownicy, pełnomocnicy) przetwarzamy w imieniu użytkownika jako podmiot przetwarzający — zasady opisuje §7 Regulaminu.
 
 ## §5. Odbiorcy danych
-- Google Ireland Ltd / Google LLC (Firebase) — hosting bazy danych i logowanie, jako podmiot przetwarzający na podstawie Firebase Data Processing and Security Terms. Lokalizacja bazy: [REGION FIRESTORE].
+- Google Ireland Ltd / Google LLC (Firebase) — hosting bazy danych i logowanie, jako podmiot przetwarzający na podstawie Firebase Data Processing and Security Terms. Lokalizacja bazy: europe-west2 (Londyn, Wielka Brytania — państwo objęte decyzją Komisji Europejskiej stwierdzającą odpowiedni stopień ochrony danych).
 - jsDelivr (cdn.jsdelivr.net) — przy pierwszym użyciu OCR, PDF, kodów QR lub odczytu DOCX przeglądarka pobiera z tej sieci biblioteki programowe. Dokumenty użytkownika nie są wysyłane; dostawca widzi adres IP i dane przeglądarki.
 - Rejestry publiczne — po kliknięciu „Pobierz z KRS” lub sprawdzeniu białej listy przeglądarka wysyła numer KRS lub NIP do API KRS Ministerstwa Sprawiedliwości (api-krs.ms.gov.pl) i Wykazu podatników VAT Ministerstwa Finansów (wl-api.mf.gov.pl).
 - Linki zewnętrzne (podpis.gov.pl, e-Doręczenia, mObywatel) otwierają strony innych podmiotów, które mają własne polityki prywatności.
