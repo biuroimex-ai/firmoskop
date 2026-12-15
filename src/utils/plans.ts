@@ -66,7 +66,7 @@ export type CheckoutKey = keyof typeof CHECKOUT_LINKS;
 /** Kod −50% na pierwszy płatny miesiąc (tylko plany miesięczne). */
 export const FIRST_MONTH_PROMO = 'START50';
 /** Portal klienta Stripe (faktury, zmiana karty, anulowanie). Pusty = przycisk ukryty. */
-export const CUSTOMER_PORTAL_URL = '';
+export const CUSTOMER_PORTAL_URL = 'https://billing.stripe.com/p/login/test_3cI28jaCA2KddXocER6Na00';
 
 export interface PlanState {
   plan: PlanId;
