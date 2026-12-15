@@ -1,9 +1,10 @@
 // K1: Polityka prywatności i Regulamin Firmoskop.
-// WERSJA ROBOCZA do przeglądu przez prawnika. Pola w nawiasach kwadratowych trzeba uzupełnić przed publikacją.
+// Wersja obowiązująca (audyt 15.12.2026: RODO art. 13/28, płatności Stripe, przedsiębiorca na prawach konsumenta).
+// Zalecany przegląd przez prawnika przy kolejnych zmianach usługi.
 // Format: „## ” nagłówek, „- ” punkt listy, pusta linia = nowy akapit.
 
-export const LEGAL_DRAFT = true;
-export const LEGAL_VERSION = 'Projekt z 5 grudnia 2026 r.';
+export const LEGAL_DRAFT = false;
+export const LEGAL_VERSION = 'Obowiązuje od 15 grudnia 2026 r.';
 export const CONTACT_EMAIL = 'kontakt@firmoskop.com';
 
 const PROVIDER = 'IMEX BUSINESS spółka z ograniczoną odpowiedzialnością, ul. Szerocka 14, 44-266 Świerklany, NIP 9880293877, KRS 0000456956';
@@ -15,90 +16,131 @@ export const LEGAL_TITLES: Record<LegalDocKey, string> = {
   terms: 'Regulamin',
 };
 
-export const PRIVACY_TEXT = `Firmoskop działa w dwóch trybach: w trybie lokalnym dane zostają tylko na urządzeniu użytkownika, a w trybie chmurowym są przechowywane w usłudze Google Firebase.
+export const PRIVACY_TEXT = `Firmoskop działa w dwóch trybach: w trybie lokalnym dane zostają tylko na urządzeniu użytkownika, a w trybie chmurowym są przechowywane w usłudze Google Firebase. Ta polityka wyjaśnia, jakie dane przetwarzamy, w jakim celu i jakie prawa przysługują użytkownikom (art. 13 i 14 RODO).
 
-## §1. Usługodawca i kontakt
-Usługodawcą aplikacji Firmoskop (firmoskop.com) jest ${PROVIDER}. Kontakt w sprawach danych osobowych: ${CONTACT_EMAIL}.
+## §1. Administrator danych i kontakt
+Administratorem danych osobowych użytkowników aplikacji i strony Firmoskop (firmoskop.com) jest ${PROVIDER}. Kontakt w sprawach danych osobowych: ${CONTACT_EMAIL} lub listownie na adres siedziby. Administrator nie wyznaczył inspektora ochrony danych (nie ma takiego obowiązku).
 
 ## §2. Dwa tryby pracy
-- Tryb lokalny (bez konta): wszystkie dane, skany i pliki są zapisywane wyłącznie w pamięci przeglądarki na urządzeniu użytkownika (localStorage, IndexedDB). Usługodawca nie ma do nich dostępu i ich nie przetwarza. Wyczyszczenie danych przeglądarki, odinstalowanie aplikacji lub utrata urządzenia usuwa te dane — należy robić kopie (Ustawienia → Pobierz kopię danych).
-- Tryb chmurowy (z kontem): dane konta i dane wprowadzone do aplikacji (spółki, sprawy, terminy, uchwały, pełnomocnictwa, polisy, przeglądy, sprawy notarialne) są zapisywane w bazie Google Cloud Firestore w projekcie Firebase usługodawcy. Skany, pliki PDF, podpisane dokumenty i dowody doręczeń zostają w pamięci przeglądarki na urządzeniu — nie są wysyłane do chmury.
+- Tryb lokalny (bez konta): wszystkie dane, skany i pliki są zapisywane wyłącznie w pamięci przeglądarki na urządzeniu użytkownika (localStorage, IndexedDB). Administrator nie ma do nich dostępu i ich nie przetwarza. Wyczyszczenie danych przeglądarki, odinstalowanie aplikacji lub utrata urządzenia usuwa te dane — należy robić kopie (Ustawienia → Pobierz kopię danych).
+- Tryb chmurowy (z kontem): dane konta i dane wprowadzone do aplikacji (spółki, sprawy, terminy, uchwały, pełnomocnictwa, polisy, przeglądy, sprawy notarialne) oraz informacja o planie subskrypcji są zapisywane w bazie Google Cloud Firestore w projekcie Firebase administratora. Skany, pliki PDF, podpisane dokumenty i dowody doręczeń zostają w pamięci przeglądarki na urządzeniu — nie są wysyłane do chmury.
 
 ## §3. Jakie dane przetwarzamy
-- W trybie chmurowym: adres e-mail i identyfikator konta (Firebase Authentication), hasło przechowywane przez Google w postaci zabezpieczonej (usługodawca go nie zna), dane wprowadzone do aplikacji, techniczne dane logowania prowadzone przez Google (np. adres IP, czas logowania).
-- W obu trybach: ustawienia aplikacji (motyw, tryb pracy, rola w symulatorze, konfiguracja klucza sprzętowego) zapisane na urządzeniu.
+- Konto (tryb chmurowy): adres e-mail i identyfikator konta (Firebase Authentication), hasło przechowywane przez Google w postaci zabezpieczonej (administrator go nie zna), data założenia konta, plan i okres subskrypcji, dane wprowadzone do aplikacji, techniczne dane logowania prowadzone przez Google (np. adres IP, czas logowania).
+- Płatności: imię i nazwisko lub nazwa firmy, adres rozliczeniowy, NIP, adres e-mail, identyfikator konta Firmoskop, wybrany plan oraz informacje o transakcjach (kwota, data, status, ostatnie cyfry i typ karty). Pełne dane karty płatniczej przetwarza wyłącznie Stripe — administrator ich nie otrzymuje.
+- Korespondencja: adres e-mail, treść wiadomości i dane podane w zgłoszeniu (kontakt, reklamacje).
+- Strona internetowa: adres IP i dane przeglądarki zapisywane w logach serwera przez dostawcę hostingu.
+- Na urządzeniu (oba tryby): ustawienia aplikacji (motyw, tryb pracy, rola w symulatorze, konfiguracja klucza sprzętowego).
 - Klucz sprzętowy (np. YubiKey): na urządzeniu zapisywany jest tylko klucz publiczny i identyfikator klucza. Klucz prywatny nigdy nie opuszcza urządzenia FIDO2.
 
-## §4. Cele i podstawy prawne
-- Założenie i prowadzenie konta, świadczenie usługi — art. 6 ust. 1 lit. b RODO (umowa), do usunięcia konta.
-- Bezpieczeństwo i zapobieganie nadużyciom, logi techniczne — art. 6 ust. 1 lit. f RODO (uzasadniony interes), nie dłużej niż 12 miesięcy.
-- Obsługa reklamacji i zapytań — art. 6 ust. 1 lit. b i f RODO, do zakończenia sprawy i upływu terminu przedawnienia roszczeń.
-- Obowiązki prawne (np. podatkowe przy usłudze płatnej) — art. 6 ust. 1 lit. c RODO, przez okres wymagany przepisami.
+Podanie danych jest dobrowolne, ale niezbędne do założenia konta, zawarcia umowy i dokonania płatności. Bez konta można korzystać z trybu lokalnego.
+
+## §4. Cele, podstawy prawne i okres przechowywania
+- Założenie i prowadzenie konta, świadczenie usługi, okres próbny i subskrypcja — art. 6 ust. 1 lit. b RODO (umowa); do usunięcia konta.
+- Obsługa płatności, wystawianie faktur i prowadzenie księgowości — art. 6 ust. 1 lit. b i c RODO (umowa i obowiązki podatkowo-rachunkowe); dokumenty księgowe przez 5 lat od końca roku, w którym upłynął termin płatności podatku.
+- Bezpieczeństwo, zapobieganie nadużyciom i logi techniczne — art. 6 ust. 1 lit. f RODO (uzasadniony interes); nie dłużej niż 12 miesięcy.
+- Odpowiedzi na wiadomości, reklamacje, dochodzenie i obrona roszczeń — art. 6 ust. 1 lit. b i f RODO; do zakończenia sprawy i upływu terminu przedawnienia roszczeń.
 
 Dane osób trzecich wprowadzane przez użytkownika (wspólnicy, członkowie zarządu, pracownicy, pełnomocnicy) przetwarzamy w imieniu użytkownika jako podmiot przetwarzający — zasady opisuje §7 Regulaminu.
 
 ## §5. Odbiorcy danych
-- Google Ireland Ltd / Google LLC (Firebase) — hosting bazy danych i logowanie, jako podmiot przetwarzający na podstawie Firebase Data Processing and Security Terms. Lokalizacja bazy: europe-west2 (Londyn, Wielka Brytania — państwo objęte decyzją Komisji Europejskiej stwierdzającą odpowiedni stopień ochrony danych).
+- Google Ireland Ltd / Google LLC (Firebase) — baza danych i logowanie, jako podmiot przetwarzający na podstawie Firebase Data Processing and Security Terms. Lokalizacja bazy: europe-west2 (Londyn, Wielka Brytania — państwo objęte decyzją Komisji Europejskiej stwierdzającą odpowiedni stopień ochrony danych).
+- Stripe Payments Europe Ltd (Irlandia) — obsługa płatności, subskrypcji, potwierdzeń i portalu klienta. W zakresie wymaganym przepisami o usługach płatniczych i przeciwdziałaniu praniu pieniędzy Stripe działa jako samodzielny administrator (polityka prywatności: stripe.com/pl/privacy). Przy przejściu do płatności przekazujemy do Stripe adres e-mail i identyfikator konta Firmoskop, aby przypisać płatność do konta.
+- GitHub Inc. (GitHub Pages) — hosting strony firmoskop.com; przetwarza adres IP i dane przeglądarki odwiedzających.
+- OVH SAS (Francja) — domena firmoskop.com i przekierowanie poczty; Google (Gmail) — skrzynka, do której trafia korespondencja wysłana na ${CONTACT_EMAIL}.
 - jsDelivr (cdn.jsdelivr.net) — przy pierwszym użyciu OCR, PDF, kodów QR lub odczytu DOCX przeglądarka pobiera z tej sieci biblioteki programowe. Dokumenty użytkownika nie są wysyłane; dostawca widzi adres IP i dane przeglądarki.
 - Rejestry publiczne — po kliknięciu „Pobierz z KRS” lub sprawdzeniu białej listy przeglądarka wysyła numer KRS lub NIP do API KRS Ministerstwa Sprawiedliwości (api-krs.ms.gov.pl) i Wykazu podatników VAT Ministerstwa Finansów (wl-api.mf.gov.pl).
+- Biuro rachunkowe administratora (dane z faktur) oraz organy publiczne, gdy wymagają tego przepisy.
 - Linki zewnętrzne (podpis.gov.pl, e-Doręczenia, mObywatel) otwierają strony innych podmiotów, które mają własne polityki prywatności.
 
 ## §6. Przekazywanie danych poza EOG
-Google i dostawcy sieci CDN mogą przetwarzać dane także w USA. Google stosuje ramy ochrony danych UE–USA (EU-U.S. Data Privacy Framework) oraz standardowe klauzule umowne zatwierdzone przez Komisję Europejską.
+Dane mogą być przetwarzane w Wielkiej Brytanii (decyzja Komisji Europejskiej o odpowiednim stopniu ochrony) oraz w USA przez Google, Stripe, GitHub i dostawców sieci CDN. W przypadku USA podstawą są ramy ochrony danych UE–USA (EU-U.S. Data Privacy Framework) lub standardowe klauzule umowne zatwierdzone przez Komisję Europejską. Informację o zastosowanych zabezpieczeniach można uzyskać, pisząc na ${CONTACT_EMAIL}.
 
 ## §7. Pamięć urządzenia (cookies i podobne)
-Aplikacja nie używa plików cookies reklamowych ani analitycznych i nie śledzi użytkownika. Korzysta z pamięci przeglądarki (localStorage, sessionStorage, IndexedDB) i pamięci podręcznej aplikacji (service worker) wyłącznie do działania usługi, o którą użytkownik prosi: zapisu danych w trybie lokalnym, ustawień, pracy offline i logowania. Na podstawie art. 399 ust. 3 pkt 2 Prawa komunikacji elektronicznej nie wymaga to zgody. Dane te można usunąć w ustawieniach przeglądarki lub przyciskiem „Usuń wszystkie dane z tego urządzenia”.
+Aplikacja nie używa plików cookies reklamowych ani analitycznych i nie śledzi użytkownika. Korzysta z pamięci przeglądarki (localStorage, sessionStorage, IndexedDB) i pamięci podręcznej aplikacji (service worker) wyłącznie do działania usługi, o którą użytkownik prosi: zapisu danych w trybie lokalnym, ustawień, pracy offline i logowania. Na podstawie art. 399 ust. 3 pkt 2 Prawa komunikacji elektronicznej nie wymaga to zgody. Strony płatności i portal klienta działają w serwisie Stripe, który stosuje własne pliki cookies opisane w swojej polityce. Dane z pamięci urządzenia można usunąć w ustawieniach przeglądarki lub przyciskiem „Usuń wszystkie dane z tego urządzenia”.
 
 ## §8. Prawa użytkownika
-Użytkownik ma prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia (eksport w Ustawieniach) oraz sprzeciwu wobec przetwarzania opartego na uzasadnionym interesie. Ma też prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa). Usługodawca nie podejmuje decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu i nie profiluje użytkowników.
+Użytkownik ma prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia (eksport w Ustawieniach) oraz sprzeciwu wobec przetwarzania opartego na uzasadnionym interesie. Wnioski można kierować na ${CONTACT_EMAIL}; odpowiadamy bez zbędnej zwłoki, nie później niż w ciągu miesiąca. Użytkownik ma też prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa). Administrator nie podejmuje decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu i nie profiluje użytkowników.
 
-## §9. Bezpieczeństwo i zmiany
-Dostęp do danych w chmurze ma tylko zalogowany właściciel konta (reguły bezpieczeństwa Firestore). Konto można dodatkowo chronić kluczem sprzętowym FIDO2. Zmiany polityki publikujemy w aplikacji z datą obowiązywania. Pytania: ${CONTACT_EMAIL}.`;
+## §9. Bezpieczeństwo
+Połączenia są szyfrowane (HTTPS), a baza Firestore szyfruje dane w spoczynku. Przez aplikację dostęp do danych w chmurze ma tylko zalogowany właściciel konta (reguły bezpieczeństwa Firestore). Administrator ma dostęp techniczny przez konsolę Firebase i korzysta z niego wyłącznie w niezbędnym zakresie: aktywacja planu, obsługa zgłoszenia na prośbę użytkownika, usunięcie konta lub usunięcie awarii. Konto można dodatkowo chronić kluczem sprzętowym FIDO2.
 
-export const TERMS_TEXT = `Regulamin określa zasady korzystania z aplikacji Firmoskop zgodnie z art. 8 ustawy o świadczeniu usług drogą elektroniczną.
+## §10. Zmiany polityki
+Zmiany polityki publikujemy w aplikacji i na stronie firmoskop.com z datą obowiązywania. O istotnych zmianach informujemy użytkowników z kontem w aplikacji. Pytania: ${CONTACT_EMAIL}.
+
+Polityka obowiązuje od 15 grudnia 2026 r.`;
+
+export const TERMS_TEXT = `Regulamin określa zasady korzystania z aplikacji Firmoskop, w tym warunki subskrypcji i płatności, zgodnie z art. 8 ustawy o świadczeniu usług drogą elektroniczną.
 
 ## §1. Usługodawca i definicje
-Usługodawcą jest ${PROVIDER}, e-mail ${CONTACT_EMAIL}. Użytkownik to przedsiębiorca lub osoba działająca w imieniu przedsiębiorcy, korzystająca z aplikacji. Tryb lokalny i tryb chmurowy mają znaczenie opisane w Polityce prywatności.
+Usługodawcą jest ${PROVIDER}, e-mail ${CONTACT_EMAIL}.
+- Użytkownik — przedsiębiorca lub osoba działająca w imieniu przedsiębiorcy, korzystająca z aplikacji. Usługa nie jest przeznaczona dla konsumentów.
+- Przedsiębiorca na prawach konsumenta — osoba fizyczna prowadząca jednoosobową działalność gospodarczą, dla której umowa nie ma charakteru zawodowego (art. 7aa ustawy o prawach konsumenta); przysługują jej uprawnienia opisane w §11.
+- Tryb lokalny i tryb chmurowy — mają znaczenie opisane w Polityce prywatności.
+- Plan — zakres usługi (Start lub Pro) opisany na stronie firmoskop.com oraz w aplikacji (Ustawienia → Plan i płatności).
 
 ## §2. Rodzaje i zakres usług
 Firmoskop to narzędzie do porządkowania informacji o aktywach firmy: rejestr spółek i ich organów, sprawy administracyjne z terminami KPA, uchwały i zgromadzenia, pełnomocnictwa, ubezpieczenia i przeglądy, sprawy notarialne, dokumenty i skany z odczytem tekstu (OCR), przygotowanie pism w PDF do podpisu oraz przechowywanie podpisanych plików i dowodów doręczeń.
 
 Aplikacja nie świadczy pomocy prawnej, nie składa podpisów elektronicznych, nie wysyła pism do urzędów i nie zastępuje doradcy. Wyliczone terminy, oceny gotowości i podpowiedzi mają charakter pomocniczy — użytkownik sam weryfikuje je z przepisami i dokumentami.
 
-## §3. Warunki techniczne i odpłatność
+Zakres dostępnych modułów i limity (np. liczba spółek i użytkowników) zależą od planu. Aktualny opis planów jest dostępny na firmoskop.com i w aplikacji.
+
+## §3. Warunki techniczne
 - Wymagana aktualna przeglądarka (Chrome, Edge, Firefox lub Safari) z włączoną obsługą JavaScript i pamięci przeglądarki; do trybu chmurowego — dostęp do internetu.
 - Klucz sprzętowy wymaga przeglądarki obsługującej WebAuthn i otwarcia aplikacji pod adresem firmoskop.com lub jako aplikacji zainstalowanej.
-- Odpłatność: [CENA / PLAN — w pilotażu bezpłatnie].
 
-## §4. Zawarcie i rozwiązanie umowy
+## §4. Okres próbny, subskrypcja i płatności
+- Tryb lokalny jest bezpłatny i obejmuje zakres planu Start.
+- Po założeniu konta w trybie chmurowym użytkownik otrzymuje bezpłatny okres próbny trwający 14 dni z pełnym zakresem planu Pro. Okres próbny nie wymaga podania karty i nie przechodzi automatycznie w płatną subskrypcję. Po jego zakończeniu, bez wykupionego planu, dostęp do modułów zostaje ograniczony; dane nie są usuwane.
+- Ceny planów są podane na firmoskop.com i w aplikacji jako ceny netto, do których dolicza się podatek VAT; na stronie płatności widoczna jest kwota brutto do zapłaty.
+- Subskrypcja jest zawierana na okres miesięczny lub roczny i odnawia się automatycznie na kolejne okresy, do czasu jej anulowania. Opłata jest pobierana z góry za każdy okres. Jeżeli przy zakupie wybrano okres próbny w serwisie Stripe, pierwsza opłata jest pobierana po jego zakończeniu.
+- Płatności obsługuje Stripe Payments Europe Ltd. Dostępne metody (np. karta, Google Pay, Apple Pay) są pokazywane na stronie płatności.
+- Promocje (np. rabat na pierwszy miesiąc) obowiązują na warunkach podanych przy zakupie i nie łączą się, chyba że zaznaczono inaczej.
+- W okresie pilotażowym dostęp do planu jest aktywowany w ciągu 24 godzin od płatności.
+- Usługodawca wystawia faktury VAT zgodnie z obowiązującymi przepisami, w tym w Krajowym Systemie e-Faktur, jeżeli jest to wymagane.
+- O zmianie ceny usługodawca informuje co najmniej 30 dni przed jej wejściem w życie. Nowa cena obowiązuje od kolejnego okresu rozliczeniowego; użytkownik, który się nie zgadza, może anulować subskrypcję przed tym terminem.
+
+## §5. Zawarcie, anulowanie i rozwiązanie umowy
 - Tryb lokalny: umowa zostaje zawarta z chwilą rozpoczęcia korzystania z aplikacji bez konta i ustaje z chwilą zaprzestania korzystania.
-- Tryb chmurowy: umowa zostaje zawarta z chwilą założenia konta po akceptacji Regulaminu. Użytkownik może ją rozwiązać w każdej chwili, wysyłając prośbę o usunięcie konta na ${CONTACT_EMAIL}; usługodawca usuwa konto i dane w ciągu 30 dni.
-- Usługodawca może rozwiązać umowę z 30-dniowym wypowiedzeniem, a bez wypowiedzenia — przy rażącym naruszeniu Regulaminu.
+- Tryb chmurowy: umowa zostaje zawarta z chwilą założenia konta po akceptacji Regulaminu.
+- Subskrypcję można anulować w każdej chwili w portalu klienta (Ustawienia → Plan i płatności → Zarządzaj subskrypcją). Anulowanie działa na koniec opłaconego okresu; do tego czasu plan pozostaje aktywny. Za rozpoczęty okres opłata nie jest zwracana, z zastrzeżeniem §11.
+- Użytkownik może w każdej chwili usunąć konto, wysyłając prośbę na ${CONTACT_EMAIL}; usługodawca usuwa konto i dane w ciągu 30 dni, z wyjątkiem danych, które musi przechowywać na podstawie przepisów (np. faktury). Przed usunięciem warto pobrać kopię danych (Ustawienia).
+- Usługodawca może rozwiązać umowę z 30-dniowym wypowiedzeniem z ważnych przyczyn (np. zakończenie świadczenia usługi), a bez wypowiedzenia — przy rażącym naruszeniu Regulaminu. Przy wypowiedzeniu przez usługodawcę zwracana jest proporcjonalna część opłaty za niewykorzystany okres.
 
-## §5. Obowiązki użytkownika
+## §6. Obowiązki użytkownika
 - Zakaz dostarczania treści o charakterze bezprawnym.
 - Wprowadzanie danych osób trzecich tylko na podstawie prawa (np. obowiązku prowadzenia dokumentacji spółki).
 - Ochrona hasła i klucza sprzętowego; robienie kopii danych w trybie lokalnym.
+- Niewykorzystywanie aplikacji w sposób zakłócający jej działanie lub naruszający prawa innych osób.
 
-## §6. Odpowiedzialność
-Usługodawca dokłada starań, by aplikacja działała bez przerw, ale nie gwarantuje ciągłej dostępności. Nie odpowiada za utratę danych zapisanych wyłącznie na urządzeniu użytkownika ani za skutki decyzji podjętych na podstawie podpowiedzi aplikacji. Odpowiedzialność wobec przedsiębiorców ograniczona jest do szkody rzeczywistej, w granicach dopuszczalnych przez prawo.
+## §7. Odpowiedzialność
+Usługodawca dokłada starań, by aplikacja działała bez przerw, ale nie gwarantuje ciągłej dostępności; o planowanych pracach technicznych informuje z wyprzedzeniem, gdy to możliwe. Usługodawca nie odpowiada za utratę danych zapisanych wyłącznie na urządzeniu użytkownika ani za skutki decyzji podjętych na podstawie podpowiedzi aplikacji. Wobec przedsiębiorców odpowiedzialność ograniczona jest do szkody rzeczywistej i do wysokości opłat zapłaconych przez użytkownika w ostatnich 12 miesiącach, w granicach dopuszczalnych przez prawo. Ograniczenie nie dotyczy szkód wyrządzonych umyślnie ani przedsiębiorców na prawach konsumenta.
 
-## §7. Powierzenie przetwarzania danych (tryb chmurowy)
-W zakresie danych osobowych wprowadzanych przez użytkownika użytkownik jest administratorem, a usługodawca podmiotem przetwarzającym (art. 28 RODO). Usługodawca:
+## §8. Powierzenie przetwarzania danych (tryb chmurowy)
+W zakresie danych osobowych wprowadzanych do aplikacji użytkownik jest administratorem, a usługodawca podmiotem przetwarzającym (art. 28 RODO). Przedmiotem powierzenia są dane wspólników, członków organów, pracowników, pełnomocników i innych osób wpisywane przez użytkownika, przez czas trwania umowy, w celu świadczenia usługi. Usługodawca:
 - przetwarza dane wyłącznie w celu świadczenia usługi i na udokumentowane polecenie użytkownika, którym jest korzystanie z aplikacji;
-- zapewnia poufność i środki bezpieczeństwa (szyfrowane połączenie, reguły dostępu tylko dla właściciela konta);
-- korzysta z dalszego podmiotu przetwarzającego Google (Firebase), na co użytkownik wyraża zgodę;
-- pomaga użytkownikowi w realizacji praw osób, których dane dotyczą, i zgłasza naruszenia bez zbędnej zwłoki, nie później niż w 48 godzin od ich wykrycia;
-- po zakończeniu umowy usuwa dane, chyba że prawo wymaga ich przechowywania.
+- zapewnia, że osoby upoważnione do przetwarzania zobowiązały się do zachowania poufności;
+- stosuje środki bezpieczeństwa z art. 32 RODO (szyfrowane połączenie, szyfrowanie bazy, reguły dostępu tylko dla właściciela konta, kontrola dostępu administracyjnego);
+- korzysta z dalszego podmiotu przetwarzającego Google (Firebase), na co użytkownik wyraża ogólną zgodę; o zamiarze zmiany lub dodania dalszego podmiotu informuje z 14-dniowym wyprzedzeniem, a użytkownik może wnieść sprzeciw i rozwiązać umowę;
+- pomaga użytkownikowi w realizacji praw osób, których dane dotyczą, oraz w wywiązaniu się z obowiązków z art. 32–36 RODO;
+- zgłasza naruszenia ochrony danych bez zbędnej zwłoki, nie później niż w ciągu 48 godzin od ich wykrycia;
+- udostępnia informacje niezbędne do wykazania spełnienia obowiązków i umożliwia audyt po wcześniejszym uzgodnieniu terminu;
+- po zakończeniu umowy, według wyboru użytkownika, umożliwia eksport danych, a następnie je usuwa, chyba że prawo wymaga ich przechowywania.
 
-## §8. Zgłaszanie treści i punkt kontaktowy
+## §9. Zgłaszanie treści i punkt kontaktowy
 Punktem kontaktowym dla użytkowników i organów jest ${CONTACT_EMAIL}. Zgłoszenia treści bezprawnych przyjmujemy na ten adres; zgłoszenie powinno wskazywać treść i uzasadnienie. Kontakt prowadzimy w języku polskim.
 
-## §9. Reklamacje
+## §10. Reklamacje
 Reklamacje można składać na ${CONTACT_EMAIL}, opisując problem i podając adres e-mail konta (jeśli jest). Usługodawca odpowiada w ciągu 14 dni.
 
-## §10. Zmiany Regulaminu i prawo właściwe
-O zmianach usługodawca informuje w aplikacji co najmniej 14 dni przed ich wejściem w życie; użytkownik, który się nie zgadza, może rozwiązać umowę. Prawem właściwym jest prawo polskie. Regulamin jest dostępny bezpłatnie w aplikacji przed założeniem konta i można go pobrać jako plik.`;
+## §11. Przedsiębiorca na prawach konsumenta
+Przedsiębiorcy na prawach konsumenta przysługuje prawo odstąpienia od umowy zawartej na odległość w ciągu 14 dni od jej zawarcia, bez podania przyczyny, przez oświadczenie wysłane na ${CONTACT_EMAIL}. Jeżeli na wyraźne żądanie użytkownika świadczenie usługi rozpoczęło się przed upływem tego terminu, użytkownik płaci za okres do chwili odstąpienia. Postanowienia Regulaminu nie wyłączają ani nie ograniczają uprawnień, które takiej osobie przysługują z mocy prawa.
+
+## §12. Zmiany Regulaminu i prawo właściwe
+O zmianach Regulaminu usługodawca informuje w aplikacji i na stronie firmoskop.com co najmniej 14 dni przed ich wejściem w życie; użytkownik, który się nie zgadza, może rozwiązać umowę. Prawem właściwym jest prawo polskie. Spory z przedsiębiorcami rozstrzyga sąd właściwy dla siedziby usługodawcy, z wyjątkiem przedsiębiorców na prawach konsumenta. Regulamin jest dostępny bezpłatnie w aplikacji i na stronie przed założeniem konta i można go pobrać jako plik.
+
+Regulamin obowiązuje od 15 grudnia 2026 r.`;
 
 export const LEGAL_TEXTS: Record<LegalDocKey, string> = { privacy: PRIVACY_TEXT, terms: TERMS_TEXT };
 
