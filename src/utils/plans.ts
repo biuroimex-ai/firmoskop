@@ -52,21 +52,21 @@ export const FEATURE_ROWS: { label: string; start: string | boolean; pro: string
 ];
 
 /**
- * Linki płatności Stripe. UWAGA: obecnie TRYB TESTOWY (piaskownica).
- * Po aktywacji konta Stripe podmienić na linki z trybu na żywo i ustawić STRIPE_TEST_MODE = false.
+ * Linki płatności Stripe — KONTO NA ŻYWO (prawdziwe płatności).
+ * Do testów użyj linków z piaskownicy (test_…) i ustaw STRIPE_TEST_MODE = true.
  */
-export const STRIPE_TEST_MODE = true;
+export const STRIPE_TEST_MODE = false;
 export const CHECKOUT_LINKS = {
-  start_monthly: 'https://buy.stripe.com/test_3cI28jaCA2KddXocER6Na00',
-  pro_monthly: 'https://buy.stripe.com/test_3cIfZ9aCA3Oh06y7kx6Na01',
-  start_yearly: 'https://buy.stripe.com/test_fZu3cn6mkgB35qSeMZ6Na03',
-  pro_yearly: 'https://buy.stripe.com/test_5kQ7sD3a80C5cTkawJ6Na02',
+  start_monthly: 'https://buy.stripe.com/eVq5kv2Rg8A39eG0nD3ks00',
+  pro_monthly: 'https://buy.stripe.com/dRm3cnfE27vZcqSc6l3ks02',
+  start_yearly: 'https://buy.stripe.com/aFacMX77wg2vgH8fix3ks01',
+  pro_yearly: 'https://buy.stripe.com/14A8wHcrQ4jNduW2vL3ks03',
 };
 export type CheckoutKey = keyof typeof CHECKOUT_LINKS;
 /** Kod −50% na pierwszy płatny miesiąc (tylko plany miesięczne). */
 export const FIRST_MONTH_PROMO = 'START50';
 /** Portal klienta Stripe (faktury, zmiana karty, anulowanie). Pusty = przycisk ukryty. */
-export const CUSTOMER_PORTAL_URL = 'https://billing.stripe.com/p/login/test_3cI28jaCA2KddXocER6Na00';
+export const CUSTOMER_PORTAL_URL = 'https://billing.stripe.com/p/login/eVq5kv2Rg8A39eG0nD3ks00';
 
 export interface PlanState {
   plan: PlanId;
