@@ -8,6 +8,14 @@
     <meta name="description" content="Firmoskop — monitoring spółek, spraw KPA, terminów i dokumentów firmy." />
     <meta name="theme-color" content="#02569A" />
     <link rel="canonical" href="https://firmoskop.com/" />
+    <!-- Krótkie adresy do profili: firmoskop.com/linkedin i firmoskop.com/x -->
+    <script>
+      (function () {
+        var p = location.pathname.replace(/\/+$/, "").toLowerCase();
+        var to = { "/linkedin": "https://www.linkedin.com/company/firmoskop", "/x": "https://x.com/firmoskop", "/twitter": "https://x.com/firmoskop" }[p];
+        if (to) location.replace(to);
+      })();
+    </script>
     <!-- Udostępnianie linku (Open Graph / X) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Firmoskop" />
@@ -32,6 +40,7 @@
    "email": "kontakt@firmoskop.com",
    "telephone": "+48 696 004 991",
    "taxID": "9880293877",
+   "sameAs": ["https://www.linkedin.com/company/firmoskop", "https://x.com/firmoskop"],
    "address": {
     "@type": "PostalAddress",
     "streetAddress": "ul. Szerocka 14",
