@@ -72,7 +72,7 @@ export function PlanCompareTable({ isDarkMode }: { isDarkMode: boolean }) {
 function PriceNote({ isDarkMode }: { isDarkMode: boolean }) {
   return (
     <p className={cx('text-xs', muted(isDarkMode))}>
-      Ceny netto + 23% VAT. Plan roczny = 10 miesięcy w cenie 12. Pierwszy miesiąc planu miesięcznego −50% (kod START50, dodawany automatycznie).
+      Ceny netto + 23% VAT. Plan roczny: 12 miesięcy w cenie 10. Pierwszy miesiąc planu miesięcznego −50% (kod START50, dodawany automatycznie).
       {STRIPE_TEST_MODE && ' Tryb testowy płatności: użyj karty 4242 4242 4242 4242, dowolnej przyszłej daty i CVC.'}
     </p>
   );
@@ -97,33 +97,36 @@ export function TrialBanner({ planState, isDarkMode, onOpenPlans }: { planState:
 
 /** Ekran zamiast modułu, którego nie obejmuje plan użytkownika. */
 export function PlanLockScreen({ reason, moduleId, isDarkMode, user, isLocal, onOpenPlans }: {
-  reason: 'pro' | 'expired'; moduleId: string; isDarkMode: boolean; user: User | null; isLocal: boolean; onOpenPlans: () => void;
+  reason: 'pro' | 'expired' | 'account'; moduleId: string; isDarkMode: boolean; user: User | null; isLocal: boolean; onOpenPlans: () => void;
 }) {
   const name = MODULE_NAMES[moduleId] || moduleId;
   const expired = reason === 'expired';
+  const account = reason === 'account';
   return (
     <div data-own-account data-plan-lock={reason} className={card(isDarkMode)}>
       <div className="flex items-start gap-4">
         <div className="rounded-xl bg-amber-500/15 p-3 text-amber-500">{expired ? <Clock className="w-6 h-6" /> : <Crown className="w-6 h-6" />}</div>
         <div className="flex-1 space-y-3">
           <h2 className="text-lg font-bold">
-            {expired ? 'Okres próbny zakończył się' : 'Moduł „' + name + '” jest w planie Pro'}
+            {expired ? 'Okres próbny zakończył się' : account ? 'Moduł „' + name + '” jest dostępny po założeniu konta' : 'Moduł „' + name + '” jest w planie Pro'}
           </h2>
           <p className={cx('text-sm', muted(isDarkMode))}>
             {expired
               ? 'Twoje dane są bezpieczne i nic nie zostało usunięte. Wybierz plan, aby dalej korzystać z modułu „' + name + '”. Kopię danych możesz pobrać w Ustawieniach.'
-              : 'Twój plan Start obejmuje codzienną pracę nad własnymi firmami. Plan Pro dodaje narzędzia kancelaryjne i pracę zespołową:'}
+              : account
+                ? 'Tryb lokalny jest bezpłatny i ograniczony: 1 spółka, bez szablonów pism i modułów Pro. Po założeniu konta przez 14 dni masz pełną wersję Pro za darmo, bez karty.'
+                : 'Twój plan Start obejmuje codzienną pracę nad własnymi firmami. Plan Pro dodaje narzędzia kancelaryjne i pracę zespołową:'}
           </p>
-          {!expired && (
+          {!expired && !account && (
             <ul className="text-sm space-y-1">
               <li className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 mt-0.5" /> E-notariusz z importem nagrań Plaud</li>
               <li className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 mt-0.5" /> Podpis PDF i e-Doręczenia</li>
               <li className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 mt-0.5" /> Ład korporacyjny: uchwały, zgromadzenia, pełnomocnictwa</li>
-              <li className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 mt-0.5" /> Spółki bez limitu i do 5 użytkowników z rolami</li>
+              <li className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 mt-0.5" /> Spółki bez limitu i do 5 użytkowników z rolami (zaproszenia wkrótce)</li>
             </ul>
           )}
           {isLocal ? (
-            <p className={cx('text-sm', muted(isDarkMode))}>Plan Pro wymaga konta w trybie chmurowym (Ustawienia → Konto).</p>
+            <p className={cx('text-sm', muted(isDarkMode))}>Aby odblokować moduł, załóż konto: Wyloguj → Załóż konto. Dane z trybu lokalnego możesz przenieść kopią danych (Ustawienia).</p>
           ) : (
             <div className="flex flex-wrap gap-2 pt-1">
               {expired && <BuyButton k="start_monthly" user={user} isLocal={isLocal}>Start — {PLAN_INFO.start.monthlyNet} zł / mies.</BuyButton>}
@@ -145,7 +148,7 @@ export function PlanSettings({ planState, user, isLocal, isDarkMode }: { planSta
   const { plan, source } = planState;
   const paid = source === 'subscription';
   const status = (() => {
-    if (isLocal) return 'Tryb lokalny działa jak plan Start. Plan Pro wymaga konta w trybie chmurowym.';
+    if (isLocal) return 'Tryb lokalny jest bezpłatny i ograniczony: 1 spółka, bez szablonów pism i modułów Pro. Załóż konto, aby korzystać z planu Start lub Pro (14 dni za darmo).';
     if (plan === 'trial') return 'Zostało ' + daysLeft(planState.trialEndsAt) + ' z ' + TRIAL_DAYS + ' dni okresu próbnego (pełna wersja Pro).';
     if (plan === 'expired') return 'Okres próbny zakończył się. Wybierz plan, aby odblokować moduły.';
     if (paid && planState.paidUntil) return 'Opłacone do ' + new Date(planState.paidUntil).toLocaleDateString('pl-PL') + '.';

@@ -499,7 +499,7 @@ export const mockTemplates: Template[] = [
   {
     id: 'temp-1',
     title: 'Ponaglenie na bezczynność urzędu (Art. 37 KPA)',
-    description: 'Pismo składane w przypadku przekroczenia przez organ terminu określonego w art. 35 KPA bez usprawiedliwienia.',
+    description: 'Pismo na bezczynność (sprawa niezałatwiona w terminie z art. 35 KPA lub przepisu szczególnego) albo przewlekłość postępowania (art. 37 § 1 KPA). Składa się je do organu wyższego stopnia za pośrednictwem organu prowadzącego sprawę.',
     category: 'KPA',
     content: `Miejscowość: {miejscowosc}, Dnia: {data} r.
 
@@ -527,11 +527,11 @@ Na podstawie art. 37 § 1 pkt 1 i pkt 2 Kodeksu postępowania administracyjnego,
 przez organ prowadzący sprawę tj. {organ_prowadzacy}, w sprawie dotyczącej {przedmiot_sprawy}, wniesionej w dniu {data_wniesienia} r.
 
 UZASADNIENIE
-Spółka wdrożyła przedmiotowe postępowanie w dniu {data_wniesienia} r. Zgodnie z art. 35 KPA sprawy powinny być załatwiane bez zbędnej zwłoki, nie później niż w ciągu miesiąca, a sprawy szczególnie skomplikowane nie później niż w ciągu dwóch miesięcy.
+Spółka złożyła wniosek wszczynający postępowanie w dniu {data_wniesienia} r. Zgodnie z art. 35 § 3 KPA sprawy powinny być załatwiane bez zbędnej zwłoki, nie później niż w ciągu miesiąca, a sprawy szczególnie skomplikowane nie później niż w ciągu dwóch miesięcy od dnia wszczęcia postępowania, chyba że przepis szczególny przewiduje inny termin.
 
 Termin na załatwienie przedmiotowej sprawy upłynął w dniu {data_terminu} r. Do dnia dzisiejszego organ nie wydał merytorycznego rozstrzygnięcia, a także nie zawiadomił należycie w myśl art. 36 KPA o przyczynach zwłoki i nie wskazał nowego, uzasadnionego terminu załatwienia sprawy. Działanie organu narusza zasady ogólne KPA, w tym zasadę szybkości i prostoty postępowania (art. 12 KPA) oraz zasadę pogłębiania zaufania obywateli do organów państwa (art. 8 KPA).
 
-Mając na uwadze powyższe, wniesienie niniejszego ponaglenia jest w pełni uzasadnione.
+Mając na uwadze powyższe, wnoszę o stwierdzenie, że organ dopuścił się bezczynności / przewlekłego prowadzenia postępowania, oraz o zobowiązanie organu do załatwienia sprawy w wyznaczonym terminie (art. 37 § 6 KPA).
 
 
 ..........................................................
@@ -574,7 +574,7 @@ Wobec powyższego, wniosek spełnia wymogi o których mowa w odpowiednich przepi
   {
     id: 'temp-3',
     title: 'Zawiadomienie o Zgromadzeniu Wspólników Sp. z o.o.',
-    description: 'Szablon formalnego zawiadomienia wysyłanego zgodnie z art. 238 KSH (Kodeks spółek handlowych) pocztą lub e-mailem.',
+    description: 'Zawiadomienie wysyła się listami poleconymi lub przesyłkami kurierskimi co najmniej dwa tygodnie przed zgromadzeniem; pocztą elektroniczną wyłącznie do wspólnika, który uprzednio wyraził na to pisemną zgodę i podał adres e-mail (art. 238 § 1 KSH). Przy zmianie umowy spółki podaje się istotne postanowienia proponowanych zmian (art. 238 § 2 KSH).',
     category: 'Zgromadzenia',
     content: `{miejscowosc}, Dnia: {data} r.
 
@@ -602,14 +602,17 @@ Proponowany porządek obrad:
 7. Wolne wnioski.
 8. Zamknięcie obrad Zgromadzenia.
 
+Istotne postanowienia proponowanych zmian umowy spółki (wypełnić, jeżeli porządek obrad obejmuje zmianę umowy spółki — art. 238 § 2 KSH):
+{zmiany_umowy}
+
 
 ..........................................................
 Za Zarząd Spółki (podpisy)`,
   },
   {
     id: 'temp-4',
-    title: 'Statutowa uchwała o zatwierdzeniu sprawozdania',
-    description: 'Szablon ogólnej uchwały Zgromadzenia Wspólników niezbędnej do zatwierdzenia rocznego sprawozdania finansowego spółki.',
+    title: 'Uchwała ZZW w sprawie zatwierdzenia sprawozdania finansowego',
+    description: 'Uchwała zwyczajnego zgromadzenia wspólników w sprawie zatwierdzenia sprawozdania finansowego (art. 231 § 2 pkt 1 KSH). ZZW odbywa się w ciągu 6 miesięcy po zakończeniu roku obrotowego; zatwierdzone sprawozdanie składa się do Repozytorium Dokumentów Finansowych KRS w ciągu 15 dni od zatwierdzenia (art. 69 ust. 1 ustawy o rachunkowości).',
     category: 'Korporacyjne',
     content: `UCHWAŁA NR {nr_uchwaly}/{rok_uchwaly}
 Zwyczajnego Zgromadzenia Wspólników spółki

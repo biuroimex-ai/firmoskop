@@ -108,9 +108,9 @@ export function LegalHost({ isDarkMode }: { isDarkMode: boolean }) {
 export function LegalLinks({ className = '' }: { className?: string }) {
   return (
     <span className={className}>
-      <button type="button" onClick={() => openLegal('privacy')} className="underline cursor-pointer">Polityka prywatności</button>
+      <a href="/polityka-prywatnosci" onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openLegal('privacy'); }} className="underline cursor-pointer">Polityka prywatności</a>
       {' · '}
-      <button type="button" onClick={() => openLegal('terms')} className="underline cursor-pointer">Regulamin</button>
+      <a href="/regulamin" onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openLegal('terms'); }} className="underline cursor-pointer">Regulamin</a>
     </span>
   );
 }

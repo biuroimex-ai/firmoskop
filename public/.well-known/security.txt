@@ -1,0 +1,4 @@
+Contact: mailto:kontakt@firmoskop.com
+Expires: 2027-12-16T00:00:00.000Z
+Preferred-Languages: pl, en
+Canonical: https://firmoskop.com/.well-known/security.txt

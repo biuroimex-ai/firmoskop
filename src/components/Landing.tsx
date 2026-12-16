@@ -16,6 +16,10 @@ export const COMPANY = {
   address: 'ul. Szerocka 14, 44-266 Świerklany',
   nip: '9880293877',
   krs: '0000456956',
+  regon: '022165528',
+  court: 'Sąd Rejonowy w Gliwicach, X Wydział Gospodarczy KRS',
+  capital: '5 000,00 zł',
+  eDelivery: 'AE:PL-20642-59123-TRIAB-33',
   email: 'kontakt@firmoskop.com',
   phone: '+48 696 004 991',
 };
@@ -106,13 +110,13 @@ export default function Landing({ isDarkMode, onLogin, onRegister }: { isDarkMod
         {/* Cennik */}
         <section id="cennik" className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
           <h2 className="text-2xl font-bold text-center">Cennik</h2>
-          <p className={cx('text-center text-sm mt-2 mb-8', muted)}>Ceny netto + 23% VAT. Pierwszy miesiąc planu miesięcznego −50%. Plan roczny: 10 miesięcy w cenie 12.</p>
+          <p className={cx('text-center text-sm mt-2 mb-8', muted)}>Ceny netto + 23% VAT. Plan roczny: 12 miesięcy w cenie 10. Pierwszy miesiąc planu miesięcznego −50% (kod START50, dodawany automatycznie).</p>
           <div className="grid md:grid-cols-2 gap-5">
             {(['start', 'pro'] as const).map((p) => {
               const info = PLAN_INFO[p];
               const bullets = p === 'start'
                 ? ['Spółki (do ' + START_COMPANY_LIMIT + '), dokumenty, ubezpieczenia i przeglądy', 'Sprawy i terminy KPA, terminarz, szablony pism', '1 użytkownik', 'Klucz sprzętowy i kopia danych']
-                : ['Wszystko z planu Start, spółki bez limitu', 'E-notariusz, podpis PDF i e-Doręczenia', 'Ład korporacyjny: uchwały, zgromadzenia, pełnomocnictwa', 'Do ' + PRO_USER_LIMIT + ' użytkowników z rolami'];
+                : ['Wszystko z planu Start, spółki bez limitu', 'E-notariusz, podpis PDF i e-Doręczenia', 'Ład korporacyjny: uchwały, zgromadzenia, pełnomocnictwa', 'Do ' + PRO_USER_LIMIT + ' użytkowników z rolami (zaproszenia wkrótce)'];
               return (
                 <div key={p} className={cx('rounded-2xl border p-6 flex flex-col', card, p === 'pro' && 'border-amber-500/60 ring-1 ring-amber-500/30')}>
                   <div className="flex items-baseline justify-between">
@@ -124,6 +128,7 @@ export default function Landing({ isDarkMode, onLogin, onRegister }: { isDarkMod
                     <span className="text-4xl font-bold">{info.monthlyNet} zł</span>
                     <span className={cx('text-sm', muted)}> netto / mies.</span>
                   </div>
+                  <p className={cx('text-sm', muted)}>{(info.monthlyNet * 1.23).toFixed(2).replace('.', ',')} zł brutto · pierwszy miesiąc {(info.monthlyNet / 2).toFixed(2).replace('.', ',')} zł netto</p>
                   <p className={cx('text-sm', muted)}>lub {info.yearlyNet} zł netto / rok (2 miesiące gratis)</p>
                   <ul className="mt-5 space-y-2 text-sm flex-1">
                     {bullets.map((b) => <li key={b} className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />{b}</li>)}
@@ -135,6 +140,7 @@ export default function Landing({ isDarkMode, onLogin, onRegister }: { isDarkMod
               );
             })}
           </div>
+          <p className={cx('text-center text-sm mt-6', muted)}>Możesz też wypróbować aplikację bez konta w <b>trybie lokalnym (0 zł)</b>: 1 spółka, bez szablonów pism i modułów Pro, dane tylko na Twoim urządzeniu.</p>
           <div className={cx('mt-8 rounded-2xl border p-5', card)}>
             <h3 className="font-semibold mb-3">Porównanie planów</h3>
             <PlanCompareTable isDarkMode={isDarkMode} />
@@ -175,7 +181,10 @@ export default function Landing({ isDarkMode, onLogin, onRegister }: { isDarkMod
             <div className="font-semibold text-current mb-1">Usługodawca</div>
             <div>{COMPANY.name}</div>
             <div className="flex gap-2"><MapPin className="w-4 h-4 mt-0.5 shrink-0" />{COMPANY.address}</div>
-            <div>NIP {COMPANY.nip} · KRS {COMPANY.krs}</div>
+            <div>{COMPANY.court}</div>
+            <div>KRS {COMPANY.krs} · NIP {COMPANY.nip} · REGON {COMPANY.regon}</div>
+            <div>Kapitał zakładowy {COMPANY.capital}</div>
+            <div>Adres do e-Doręczeń: {COMPANY.eDelivery}</div>
           </div>
           <div className={cx('space-y-1', muted)}>
             <div className="font-semibold text-current mb-1">Kontakt</div>

@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { auth } from '../utils/firebase';
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
+import { db } from '../utils/firebase';
+import { openLegal, TERMS_VERSION } from '../utils/legal';
 import { LogIn, UserPlus, ShieldAlert, CheckCircle, Briefcase, Sparkles, HardDrive } from 'lucide-react';
 import { setStorageMode, LOCAL_UID } from '../utils/dataStore';
 import { requestSampleData } from '../utils/onboarding';
@@ -22,6 +25,17 @@ export default function Login({ isDarkMode, initialRegister = false }: LoginProp
   const [emailError, setEmailError] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [acceptTerms, setAcceptTerms] = useState(false); // K1
+  // Audyt 16.12: oświadczenie B2B i status przedsiębiorcy na prawach konsumenta (Regulamin §1, §11)
+  const [acceptB2B, setAcceptB2B] = useState(false);
+  const [consumerLike, setConsumerLike] = useState(false);
+
+  const handleResetPassword = async () => {
+    setError(null); setSuccess(null);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setEmailError('Wpisz adres e-mail konta, aby zresetować hasło.'); return; }
+    try { await sendPasswordResetEmail(auth, email.trim()); } catch (e) { console.warn(e); }
+    // Ta sama odpowiedź niezależnie od tego, czy konto istnieje (ochrona przed sprawdzaniem adresów)
+    setSuccess('Jeśli konto z tym adresem istnieje, wysłaliśmy link do ustawienia nowego hasła.');
+  };
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,9 +46,13 @@ export default function Login({ isDarkMode, initialRegister = false }: LoginProp
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setEmailError('Nieprawidłowy format adresu e-mail.'); hasFieldError = true; }
     if (!password.trim()) { setPasswordError('Podaj hasło.'); hasFieldError = true; }
     // K1: przy rejestracji — akceptacja Regulaminu i hasło min. 8 znaków
-    if (isRegistering && password && password.length < 8) { setPasswordError('Hasło musi mieć co najmniej 8 znaków.'); hasFieldError = true; }
+    if (isRegistering && password && password.length < 12) { setPasswordError('Hasło musi mieć co najmniej 12 znaków.'); hasFieldError = true; }
     if (isRegistering && !acceptTerms) {
       setError('Aby założyć konto, zaakceptuj Regulamin.');
+      return;
+    }
+    if (isRegistering && !acceptB2B) {
+      setError('Usługa jest przeznaczona dla przedsiębiorców — potwierdź oświadczenie.');
       return;
     }
     if (hasFieldError) {
@@ -47,7 +65,15 @@ export default function Login({ isDarkMode, initialRegister = false }: LoginProp
 
     try {
       if (isRegistering) {
-        await createUserWithEmailAndPassword(auth, email, password);
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        // Dowód zawarcia umowy: wersja Regulaminu, data akceptacji, oświadczenie B2B (Regulamin §5)
+        await setDoc(doc(db, 'users', cred.user.uid), {
+          termsVersion: TERMS_VERSION,
+          acceptedAt: new Date().toISOString(),
+          b2bDeclaration: true,
+          consumerLikeEntrepreneur: consumerLike,
+        }, { merge: true }).catch((e) => console.warn('Zapis akceptacji Regulaminu nie powiódł się', e));
+        sendEmailVerification(cred.user).catch((e) => console.warn(e));
         setSuccess('Konto zostało utworzone pomyślnie! Logowanie...');
       } else {
         await signInWithEmailAndPassword(auth, email, password);
@@ -60,11 +86,11 @@ export default function Login({ isDarkMode, initialRegister = false }: LoginProp
       } else if (err.code === 'auth/email-already-in-use') {
         translatedError = 'Ten adres e-mail jest już zarejestrowany.';
       } else if (err.code === 'auth/weak-password') {
-        translatedError = 'Hasło musi mieć co najmniej 6 znaków.';
+        translatedError = 'Hasło musi mieć co najmniej 12 znaków.';
       } else if (err.code === 'auth/invalid-email') {
         translatedError = 'Niepoprawny format adresu e-mail.';
       } else if (err.code === 'auth/operation-not-allowed') {
-        translatedError = 'METODA EMAIL/HASŁO WYŁĄCZONA: Musisz włączyć logowanie E-mail/Hasło w konsoli Firebase dla projektu gen-lang-client-0088962415. Wejdź na: https://console.firebase.google.com/project/gen-lang-client-0088962415/authentication/providers';
+        translatedError = 'Logowanie jest chwilowo niedostępne. Spróbuj później lub napisz na kontakt@firmoskop.com.';
       }
       setError(translatedError);
     } finally {
@@ -137,7 +163,7 @@ export default function Login({ isDarkMode, initialRegister = false }: LoginProp
 
         <form onSubmit={handleAuth} noValidate className="space-y-4">
           <div>
-            <label className="block text-[10px] font-black tracking-wider uppercase text-zinc-400 mb-1.5">
+            <label htmlFor="login-email" className="block text-[10px] font-black tracking-wider uppercase text-slate-600 dark:text-zinc-400 mb-1.5">
               Adres e-mail
             </label>
             <input
@@ -148,6 +174,8 @@ export default function Login({ isDarkMode, initialRegister = false }: LoginProp
                   ? 'bg-[#0D0D0D] border-white/10 text-white focus:border-amber-500/50'
                   : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
               }`}
+              id="login-email"
+              autoComplete="email"
               placeholder="np. biuro@firma.pl"
               value={email}
               onChange={(e) => { setEmail(e.target.value); if (emailError) setEmailError(null); }}
@@ -161,11 +189,13 @@ export default function Login({ isDarkMode, initialRegister = false }: LoginProp
           </div>
 
           <div>
-            <label className="block text-[10px] font-black tracking-wider uppercase text-zinc-400 mb-1.5">
-              Hasło zabezpieczające
+            <label htmlFor="login-password" className="block text-[10px] font-black tracking-wider uppercase text-slate-600 dark:text-zinc-400 mb-1.5">
+              Hasło
             </label>
             <input
               type="password"
+              id="login-password"
+              autoComplete={isRegistering ? 'new-password' : 'current-password'}
               required
               className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-all outline-none ${
                 isDarkMode
@@ -184,12 +214,28 @@ export default function Login({ isDarkMode, initialRegister = false }: LoginProp
             )}
           </div>
 
-            {/* K1: akceptacja Regulaminu przy zakładaniu konta */}
+            {/* Audyt 16.12: reset hasła, zgody i oświadczenie B2B */}
+            {!isRegistering && (
+              <button type="button" onClick={handleResetPassword} className="text-xs underline text-slate-600 dark:text-zinc-400">Nie pamiętasz hasła?</button>
+            )}
             {isRegistering && (
-              <label className="flex items-start gap-2 text-xs text-zinc-400 cursor-pointer">
-                <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} className="mt-0.5 w-4 h-4" />
-                <span>Akceptuję Regulamin i zapoznałem się z Polityką prywatności (<LegalLinks />).</span>
-              </label>
+              <p className="text-xs text-slate-600 dark:text-zinc-400">Hasło: co najmniej 12 znaków. Najlepiej użyj menedżera haseł.</p>
+            )}
+            {isRegistering && (
+              <div className="space-y-2 text-xs text-slate-700 dark:text-zinc-300">
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} className="mt-0.5 w-4 h-4" />
+                  <span>Akceptuję <a href="/regulamin" onClick={(e) => { e.preventDefault(); openLegal('terms'); }} className="underline">Regulamin</a> i potwierdzam zapoznanie się z <a href="/polityka-prywatnosci" onClick={(e) => { e.preventDefault(); openLegal('privacy'); }} className="underline">Polityką prywatności</a>. <span className="text-red-500">*</span></span>
+                </label>
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <input type="checkbox" checked={acceptB2B} onChange={(e) => setAcceptB2B(e.target.checked)} className="mt-0.5 w-4 h-4" />
+                  <span>Oświadczam, że zakładam konto jako przedsiębiorca lub w imieniu przedsiębiorcy. <span className="text-red-500">*</span></span>
+                </label>
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <input type="checkbox" checked={consumerLike} onChange={(e) => setConsumerLike(e.target.checked)} className="mt-0.5 w-4 h-4" />
+                  <span>Jestem przedsiębiorcą na prawach konsumenta (jednoosobowa działalność, umowa nie ma dla mnie charakteru zawodowego) — opcjonalnie.</span>
+                </label>
+              </div>
             )}
 
           <button
@@ -207,11 +253,11 @@ export default function Login({ isDarkMode, initialRegister = false }: LoginProp
               <span>Autoryzacja...</span>
             ) : isRegistering ? (
               <>
-                <UserPlus className="w-4 h-4" /> Rejestruj nowe konto
+                <UserPlus className="w-4 h-4" /> Załóż konto
               </>
             ) : (
               <>
-                <LogIn className="w-4 h-4" /> Zaloguj się bezpiecznie
+                <LogIn className="w-4 h-4" /> Zaloguj się
               </>
             )}
           </button>

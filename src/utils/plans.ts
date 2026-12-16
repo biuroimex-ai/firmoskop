@@ -7,7 +7,7 @@ import { doc, onSnapshot } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
 import { db } from './firebase';
 
-export type PlanId = 'trial' | 'start' | 'pro' | 'expired';
+export type PlanId = 'local' | 'trial' | 'start' | 'pro' | 'expired';
 export type PaidPlan = 'start' | 'pro';
 
 export const TRIAL_DAYS = 14;
@@ -16,6 +16,9 @@ export const PRO_MODULES = ['notary', 'signing', 'corpgov'];
 /** Moduły zawsze dostępne — także po wygaśnięciu okresu próbnego. */
 export const ALWAYS_OPEN = ['dashboard', 'settings'];
 export const START_COMPANY_LIMIT = 2;
+/** Audyt 16.12 (decyzja: ograniczony tryb lokalny): bez konta — 1 spółka, bez szablonów pism i modułów Pro. */
+export const LOCAL_COMPANY_LIMIT = 1;
+export const LOCAL_LOCKED = ['templates'];
 export const START_USER_LIMIT = 1;
 export const PRO_USER_LIMIT = 5;
 
@@ -46,7 +49,7 @@ export const FEATURE_ROWS: { label: string; start: string | boolean; pro: string
   { label: 'E-notariusz (z importem nagrań Plaud)', start: false, pro: true },
   { label: 'Podpis PDF i e-Doręczenia', start: false, pro: true },
   { label: 'Ład korporacyjny (uchwały, zgromadzenia, pełnomocnictwa)', start: false, pro: true },
-  { label: 'Użytkownicy i role', start: '1 osoba', pro: 'do 5 osób' },
+  { label: 'Użytkownicy i role', start: '1 osoba', pro: 'do 5 osób (zaproszenia wkrótce)' },
   { label: 'Klucz sprzętowy (YubiKey) i kody zapasowe', start: true, pro: true },
   { label: 'Tryb lokalny i chmurowy, kopia danych', start: true, pro: true },
 ];
@@ -89,7 +92,7 @@ function devOverride(): PlanId | null {
   try {
     if (!(import.meta as any).env?.DEV) return null;
     const v = localStorage.getItem('eisma_plan_override');
-    return v === 'trial' || v === 'start' || v === 'pro' || v === 'expired' ? v : null;
+    return v === 'local' || v === 'trial' || v === 'start' || v === 'pro' || v === 'expired' ? v : null;
   } catch { return null; }
 }
 
@@ -101,9 +104,9 @@ export function resolvePlan(
   now: number = Date.now(),
 ): PlanState {
   const forced = devOverride();
-  if (forced) return { plan: forced, source: 'none', loading: false, trialEndsAt: now + 5 * 864e5 };
-  // Tryb lokalny (bez konta) działa jak plan Start.
-  if (isLocal) return { plan: 'start', source: 'local', loading: false };
+  if (forced) return { plan: forced, source: 'none', loading: false, trialEndsAt: now + TRIAL_DAYS * 864e5 };
+  // Tryb lokalny (bez konta): bezpłatny, ograniczony zakres (audyt 16.12).
+  if (isLocal) return { plan: 'local', source: 'local', loading: false };
   const paidUntil = toMillis(sub?.paidUntil);
   if (sub && (sub.plan === 'start' || sub.plan === 'pro') && (!paidUntil || paidUntil > now)) {
     return { plan: sub.plan, source: 'subscription', paidUntil, loading };
@@ -140,21 +143,24 @@ export const isPaidOrTrialPro = (p: PlanId) => p === 'pro' || p === 'trial';
 export function hasModule(plan: PlanId, moduleId: string): boolean {
   if (ALWAYS_OPEN.includes(moduleId)) return true;
   if (plan === 'expired') return false;
+  if (plan === 'local' && (LOCAL_LOCKED.includes(moduleId) || PRO_MODULES.includes(moduleId))) return false;
   if (PRO_MODULES.includes(moduleId)) return isPaidOrTrialPro(plan);
   return true;
 }
 
 /** Powód blokady modułu: 'pro' (wymaga Pro), 'expired' (koniec okresu próbnego) lub null. */
-export function lockReason(plan: PlanId, moduleId: string): 'pro' | 'expired' | null {
+export function lockReason(plan: PlanId, moduleId: string): 'pro' | 'expired' | 'account' | null {
   if (hasModule(plan, moduleId)) return null;
+  if (plan === 'local') return 'account';
   return plan === 'expired' ? 'expired' : 'pro';
 }
 
-export const canUseRoles = (plan: PlanId) => isPaidOrTrialPro(plan);
-export const companyLimit = (plan: PlanId) => (plan === 'start' ? START_COMPANY_LIMIT : Infinity);
+export const canUseRoles = (plan: PlanId) => isPaidOrTrialPro(plan) || plan === 'local'; // w trybie demo symulator ról działa
+export const companyLimit = (plan: PlanId) => (plan === 'start' ? START_COMPANY_LIMIT : plan === 'local' ? LOCAL_COMPANY_LIMIT : Infinity);
 
 export function planLabel(plan: PlanId): string {
   switch (plan) {
+    case 'local': return 'Tryb lokalny (bezpłatny, ograniczony)';
     case 'trial': return 'Okres próbny (pełna wersja Pro)';
     case 'start': return 'Start';
     case 'pro': return 'Pro';

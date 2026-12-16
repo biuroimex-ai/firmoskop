@@ -39,6 +39,11 @@ export function isPolishHolidayOrWeekend(date: Date): { isHoliday: boolean; name
     return { isHoliday: true, name: 'Niedziela' };
   }
 
+  // Wigilia Bożego Narodzenia — dzień ustawowo wolny od pracy od 2025 r.
+  if (year >= 2025 && month === 11 && day === 24) {
+    return { isHoliday: true, name: 'Wigilia Bożego Narodzenia' };
+  }
+
   // Święta stałe w Polsce
   const fixedHolidays: { [key: string]: string } = {
     '01-01': 'Nowy Rok',
@@ -81,7 +86,7 @@ export function isPolishHolidayOrWeekend(date: Date): { isHoliday: boolean; name
   return { isHoliday: false };
 }
 
-// Przesunięcie terminu na najbliższy dzień roboczy (Art. 57 § 4 KPA)
+// Przesunięcie terminu na najbliższy dzień roboczy (Art. 57 § 5 KPA)
 export function getNextWorkingDay(date: Date): { finalDate: Date; wasShifted: boolean; originalHolidayName?: string } {
   let tempDate = new Date(date.getTime());
   let wasShifted = false;
@@ -103,7 +108,11 @@ export function getNextWorkingDay(date: Date): { finalDate: Date; wasShifted: bo
 
 // Obliczenie terminu ustawowego na podstawie art. 35 KPA
 // Przy liczeniu nie uwzględnia się dnia zdarzenia (np. dnia złożenia) np. wniesienia.
-export function calculateKPADeadline(filingDateStr: string, rule: RuleCode): {
+export function calculateKPADeadline(
+  filingDateStr: string,
+  rule: RuleCode,
+  opts: { specialDays?: number; excludedDays?: number } = {},
+): {
   deadlineDate: string;
   isHolidayShifted: boolean;
   originalDeadlineDate: string;
@@ -140,9 +149,26 @@ export function calculateKPADeadline(filingDateStr: string, rule: RuleCode): {
     targetDate.setUTCDate(0); // ustawia na ostatni dzień poprzedniego miesiąca
   }
 
+  // Przepis szczególny: termin liczony w dniach (np. 65 dni — art. 35 ust. 6 Prawa budowlanego).
+  // Art. 57 § 1 KPA: dnia, w którym nastąpiło zdarzenie, nie wlicza się do terminu.
+  if (rule === 'szczegolny') {
+    const days = Math.max(1, Math.round(opts.specialDays || 0));
+    targetDate.setTime(filingDate.getTime());
+    targetDate.setUTCDate(targetDate.getUTCDate() + days);
+    basis = 'Przepis szczególny (' + days + ' dni)';
+  }
+
+  // Art. 35 § 5 KPA: do terminu nie wlicza się terminów na dokonanie czynności, okresów zawieszenia
+  // postępowania ani opóźnień z winy strony lub z przyczyn niezależnych od organu.
+  const excluded = Math.max(0, Math.round(opts.excludedDays || 0));
+  if (excluded > 0) {
+    targetDate.setUTCDate(targetDate.getUTCDate() + excluded);
+    basis += ' + ' + excluded + ' dni nieliczonych (art. 35 § 5 KPA)';
+  }
+
   const originalDeadlineStr = targetDate.toISOString().split('T')[0];
 
-  // Korekta o soboty i dni wolne od pracy (Art. 57 § 4 KPA)
+  // Korekta o soboty i dni wolne od pracy (Art. 57 § 5 KPA)
   const shiftResult = getNextWorkingDay(targetDate);
   const finalDeadlineStr = shiftResult.finalDate.toISOString().split('T')[0];
 

@@ -252,7 +252,7 @@ export default function TemplatesView({ isDarkMode, companies, cases, testDateSt
               <FileText className={`w-5 h-5 ${isDarkMode ? 'text-amber-550' : 'text-indigo-500'}`} />
               <div>
                 <h3 className="font-bold text-sm text-slate-800 dark:text-zinc-100">{selectedTemplate.title}</h3>
-                <span className="text-[10px] text-zinc-400 font-mono">Dynamiczny kompilator prawny</span>
+                <span className="text-[10px] text-slate-600 dark:text-zinc-400 font-mono">Wzór pisma do uzupełnienia</span>
               </div>
             </div>
 
@@ -313,7 +313,7 @@ export default function TemplatesView({ isDarkMode, companies, cases, testDateSt
               className="w-full flex-1 min-h-[400px] bg-zinc-950/35 border-0 text-xs font-mono p-4 rounded-xl leading-relaxed outline-none resize-none overflow-y-auto"
             />
             <p className="text-[10px] text-zinc-500 italic mt-3 flex items-center gap-1">
-              <Info className="w-3.5 h-3.5" /> Niniejszy tekst stanowi jedynie wzorzec prawnorozstrzygający. Przed sfinalizowaniem sprawy skonsultuj treść pisma z właściwym radcą prawnym.
+              <Info className="w-3.5 h-3.5" /> Wzór ma charakter pomocniczy i nie stanowi porady prawnej. Przed wysłaniem sprawdź treść lub skonsultuj ją z radcą prawnym albo adwokatem.
             </p>
           </div>
         </div>

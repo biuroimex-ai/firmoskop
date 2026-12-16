@@ -130,7 +130,7 @@ export default function Dashboard({
               Rola: {getRoleLabel(currentRole).toUpperCase()}
             </span>
             <span className="text-zinc-400 text-xs flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" /> Symulacja systemowa
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" /> Przegląd na dziś
             </span>
           </div>
           <h2 className={`text-2xl font-bold tracking-tight ${isDarkMode ? 'text-white' : 'text-[#111827]'}`}>Dzień dobry! Stan na {testDateStr}</h2>
@@ -226,7 +226,7 @@ export default function Dashboard({
             <span className="text-xs text-red-400">spraw</span>
           </div>
           <p className="text-[11px] text-red-400/80 mt-2">
-            Można natychmiast złożyć ponaglenie!
+            Termin minął — możesz złożyć ponaglenie (art. 37 KPA).
           </p>
         </div>
 
@@ -350,7 +350,7 @@ export default function Dashboard({
               Wymaga Twojej reakcji dzisiaj
             </h3>
             <p className="text-xs text-zinc-400 mt-1">
-              Sprawy zablokowane na Twoim etapie lub zaległe obowiązki statutowe KSH
+              Sprawy czekające na Twoją czynność lub zaległe obowiązki korporacyjne (KSH)
             </p>
           </div>
 
@@ -365,7 +365,7 @@ export default function Dashboard({
                 <CheckCircle className="w-10 h-10 text-emerald-500 mx-auto mb-2 opacity-80" />
                 <p className="text-sm font-semibold text-slate-800 dark:text-zinc-300">Wszystko jest pod kontrolą!</p>
                 <p className="text-xs text-zinc-400 mt-1">
-                  Brak pilnych wezwań KPA lub zaległości statutowych na dzień {testDateStr}.
+                  Brak pilnych wezwań KPA ani zaległych obowiązków korporacyjnych na dzień {testDateStr}.
                 </p>
               </div>
             )}
@@ -413,7 +413,7 @@ export default function Dashboard({
               );
             })}
 
-            {/* Obowiązki statutowe cykliczne do zatwierdzenia */}
+            {/* Obowiązki korporacyjne cykliczne do zatwierdzenia */}
             {pendingDutiesToday.map((d) => {
               const days = getDaysRemaining(d.due_date, testDateStr);
               const isOverdue = days < 0;
@@ -477,7 +477,7 @@ export default function Dashboard({
               <Sparkles className="w-4 h-4 text-amber-500" /> Pomocnik KPA: art. 35, 36 & 37 KPA
             </h4>
             <p className="text-zinc-500 dark:text-zinc-400">
-              KPA gwarantuje spółce prawo do terminowego rozpatrzenia wniosku. W przypadku bezczynności lub zwłoki urzędu (np. brak decyzji w ciągu 30/60 dni bez formalnego zawiadomienia o nowej ścisłej dacie w myśl art. 36), przysługuje Państwu <span className="font-semibold text-zinc-300 dark:text-white">Ponaglenie (art. 37 KPA)</span>. Powoduje to wszczęcie postępowania dyscyplinarnego i nakaz wyznaczenia ostatecznego terminu organowi niższego stopnia.
+              Urząd powinien załatwić sprawę bez zbędnej zwłoki, nie później niż w ciągu miesiąca, a sprawę szczególnie skomplikowaną — w ciągu dwóch miesięcy (art. 35 § 3 KPA; przepisy szczególne mogą przewidywać inne terminy, np. 65 dni dla pozwolenia na budowę). O każdym niezałatwieniu sprawy w terminie urząd musi zawiadomić stronę i wskazać nowy termin (art. 36 KPA). Jeśli urząd nie załatwi sprawy w terminie albo prowadzi ją dłużej, niż to konieczne, możesz złożyć <span className="font-semibold text-slate-900 dark:text-white">ponaglenie (art. 37 KPA)</span>. Składasz je do organu wyższego stopnia za pośrednictwem urzędu, który prowadzi sprawę. Organ wyższego stopnia może zobowiązać urząd do załatwienia sprawy w wyznaczonym terminie i polecić wyjaśnienie przyczyn oraz ustalenie osób odpowiedzialnych za zwłokę. Stan prawny: 16.12.2026.
             </p>
           </div>
         </div>

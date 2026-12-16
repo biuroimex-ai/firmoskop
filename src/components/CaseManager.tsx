@@ -75,6 +75,8 @@ export default function CaseManager({
   const [authority, setAuthority] = useState('');
   const [caseType, setCaseType] = useState('Pozwolenie drogowe');
   const [ruleCode, setRuleCode] = useState<RuleCode>('ogolny');
+  const [specialDays, setSpecialDays] = useState<number>(65); // np. pozwolenie na budowę
+  const [excludedDays, setExcludedDays] = useState<number>(0); // art. 35 § 5 KPA
   const [filingDate, setFilingDate] = useState(testDateStr);
   const [signature, setSignature] = useState('');
   const [channel, setChannel] = useState<DeliveryChannel>('ePUAP');
@@ -86,10 +88,10 @@ export default function CaseManager({
   // Aktualizacja podglądu terminu na żywo
   useEffect(() => {
     if (filingDate && ruleCode) {
-      const calc = calculateKPADeadline(filingDate, ruleCode);
+      const calc = calculateKPADeadline(filingDate, ruleCode, { specialDays, excludedDays });
       setPreviewDeadline(calc);
     }
-  }, [filingDate, ruleCode]);
+  }, [filingDate, ruleCode, specialDays, excludedDays]);
 
   const activeCase = cases.find((c) => c.id === selectedCaseId) || null;
 
@@ -136,7 +138,7 @@ export default function CaseManager({
     e.preventDefault();
     if (!title || !coId || !authority || !signature) return;
 
-    const calc = calculateKPADeadline(filingDate, ruleCode);
+    const calc = calculateKPADeadline(filingDate, ruleCode, { specialDays, excludedDays });
     
     const newCase: Case = {
       id: 'case-' + Date.now(),
@@ -199,7 +201,7 @@ export default function CaseManager({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold tracking-tight text-slate-800 dark:text-zinc-100">Sprawy i terminy procesowe KPA</h2>
-          <p className="text-sm text-zinc-400">Prowadzenie pętli czasowych spraw i obrona uprawnień w KPA</p>
+          <p className="text-sm text-slate-600 dark:text-zinc-400">Terminy załatwienia spraw (art. 35 KPA), zawiadomienia o zwłoce (art. 36) i ponaglenia (art. 37)</p>
         </div>
         <button
           onClick={() => {
@@ -342,8 +344,19 @@ export default function CaseManager({
                   >
                     <option value="ogolny">Termin ogólny (1 miesiąc)</option>
                     <option value="skomplikowany">Szczególnie skomplikowana (2 miesiące)</option>
-                    <option value="odwolawczy">Postępowanie odwoławcze (1 miesiąc)</option>
+                    <option value="szczegolny">Termin z przepisu szczególnego (w dniach)</option>
+                <option value="odwolawczy">Postępowanie odwoławcze (1 miesiąc)</option>
                   </select>
+              {ruleCode === 'szczegolny' && (
+                <label className="block mt-2 text-xs">
+                  Termin z przepisu szczególnego (dni)
+                  <input type="number" min={1} value={specialDays} onChange={(e) => setSpecialDays(Number(e.target.value) || 0)} aria-label="Termin z przepisu szczególnego w dniach" className="mt-1 w-full rounded-md border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 py-1.5 text-sm text-slate-900 dark:text-zinc-100" />
+                </label>
+              )}
+              <label className="block mt-2 text-xs">
+                Dni nieliczone do terminu (art. 35 § 5 KPA: wezwanie do uzupełnienia, zawieszenie, opóźnienie z winy strony)
+                <input type="number" min={0} value={excludedDays} onChange={(e) => setExcludedDays(Number(e.target.value) || 0)} aria-label="Dni nieliczone do terminu" className="mt-1 w-full rounded-md border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 py-1.5 text-sm text-slate-900 dark:text-zinc-100" />
+              </label>
                 </div>
                 <div>
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">

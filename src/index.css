@@ -49,3 +49,112 @@
 
 /* M1: zapobiega poziomemu scrollowi na wąskich ekranach */
 html, body, #root { max-width: 100%; overflow-x: hidden; }
+
+
+/* ==========================================================================
+   Audyt 16.12 (P1.2): warstwa tokenów motywu jasnego.
+   Komponenty z paletą ciemną (zinc/950, text-*-400) bez wariantu jasnego dostają
+   w trybie jasnym czytelne odpowiedniki (kontrast min. 4,5:1 na białym tle).
+   ========================================================================== */
+:root {
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-input: #ffffff;
+  --color-border: #cbd5e1;
+  --color-fg: #0f172a;
+  --color-fg-muted: #475569;
+  --color-success-fg: #047857;
+  --color-warning-fg: #b45309;
+  --color-danger-fg: #b91c1c;
+  --color-accent-fg: #02569a;
+}
+.dark {
+  --color-surface: #141414;
+  --color-surface-muted: #0d0d0d;
+  --color-input: #0d0d0d;
+  --color-border: rgb(255 255 255 / 0.1);
+  --color-fg: #f4f4f5;
+  --color-fg-muted: #a1a1aa;
+  --color-success-fg: #34d399;
+  --color-warning-fg: #fb923c;
+  --color-danger-fg: #f87171;
+  --color-accent-fg: #2ea3f2;
+}
+
+html:not(.dark) .bg-zinc-950,
+html:not(.dark) .bg-zinc-900,
+html:not(.dark) .bg-\[\#0A0A0A\],
+html:not(.dark) .bg-\[\#0D0D0D\] { background-color: var(--color-input); }
+html:not(.dark) .bg-zinc-800 { background-color: #e2e8f0; }
+html:not(.dark) .bg-zinc-950\/25,
+html:not(.dark) .bg-zinc-950\/50,
+html:not(.dark) .bg-zinc-900\/50,
+html:not(.dark) .bg-zinc-800\/50 { background-color: var(--color-surface-muted); }
+html:not(.dark) .border-zinc-800,
+html:not(.dark) .border-zinc-700,
+html:not(.dark) .border-zinc-800\/30,
+html:not(.dark) .border-zinc-800\/50,
+html:not(.dark) .border-white\/10,
+html:not(.dark) .border-white\/5 { border-color: var(--color-border); }
+
+/* Tekst na neutralnych tłach i w polach formularzy */
+html:not(.dark) .bg-zinc-950.text-white,
+html:not(.dark) .bg-zinc-900.text-white,
+html:not(.dark) .bg-zinc-800.text-white,
+html:not(.dark) .bg-zinc-800.text-zinc-200,
+html:not(.dark) input.text-white,
+html:not(.dark) select.text-white,
+html:not(.dark) textarea.text-white { color: var(--color-fg); }
+html:not(.dark) .text-zinc-100,
+html:not(.dark) .text-zinc-200 { color: #1e293b; }
+html:not(.dark) .text-zinc-300 { color: #334155; }
+html:not(.dark) .text-zinc-400,
+html:not(.dark) .text-slate-400 { color: var(--color-fg-muted); }
+
+/* Kolory statusów: w trybie jasnym odcień 700 */
+html:not(.dark) .text-emerald-400,
+html:not(.dark) .text-emerald-500,
+html:not(.dark) .text-green-400,
+html:not(.dark) .text-green-500 { color: var(--color-success-fg); }
+html:not(.dark) .text-orange-400,
+html:not(.dark) .text-orange-500,
+html:not(.dark) .text-yellow-400,
+html:not(.dark) .text-yellow-500 { color: var(--color-warning-fg); }
+html:not(.dark) .text-red-400,
+html:not(.dark) .text-red-400\/80,
+html:not(.dark) .text-red-500 { color: var(--color-danger-fg); }
+html:not(.dark) .text-indigo-400,
+html:not(.dark) .text-amber-400,
+html:not(.dark) .text-amber-500 { color: var(--color-accent-fg); }
+
+/* Najechanie kursorem nie może „wybielać” tekstu na jasnym tle */
+html:not(.dark) .hover\:text-white:hover,
+html:not(.dark) .hover\:text-zinc-200:hover { color: var(--color-fg); }
+
+/* Kolorowe przyciski zachowują biały tekst */
+html:not(.dark) [class*="bg-red-5"].text-white,
+html:not(.dark) [class*="bg-red-6"].text-white,
+html:not(.dark) [class*="bg-emerald-6"].text-white,
+html:not(.dark) [class*="bg-amber-5"].text-white,
+html:not(.dark) [class*="bg-amber-6"].text-white,
+html:not(.dark) [class*="bg-indigo-6"].text-white { color: #ffffff; }
+
+/* Warianty z przezroczystością (np. bg-zinc-950/35) */
+html:not(.dark) [class*="bg-zinc-950/"]:not([class*="dark:bg-zinc-950/"]),
+html:not(.dark) [class*="bg-zinc-900/"]:not([class*="dark:bg-zinc-900/"]),
+html:not(.dark) [class*="bg-zinc-800/"]:not([class*="dark:bg-zinc-800/"]) { background-color: var(--color-surface-muted); color: var(--color-fg); }
+
+html:not(.dark) .text-orange-400\/80,
+html:not(.dark) .text-orange-600 { color: var(--color-warning-fg); }
+html:not(.dark) .text-blue-500,
+html:not(.dark) .text-sky-500 { color: #1d4ed8; }
+html:not(.dark) .bg-red-500.text-white { background-color: #b91c1c; }
+html:not(.dark) .bg-emerald-600.text-white { background-color: #047857; }
+
+/* Tryb ciemny: drobny tekst zinc-500 ma kontrast 3,8:1 — podnosimy do zinc-400 */
+.dark .text-zinc-500, .dark .text-zinc-600, .dark .text-slate-500 { color: #a1a1aa; }
+/* Biały tekst na przycisku w kolorze marki: ciemniejszy odcień tła (kontrast min. 4,5:1) */
+.bg-amber-500.text-white { background-color: var(--color-amber-700); color: #ffffff; }
+
+.dark .text-indigo-500 { color: var(--color-indigo-300); }
+.bg-emerald-600.text-white { background-color: #047857; }

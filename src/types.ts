@@ -55,7 +55,7 @@ export type CaseStatus =
   | 'urząd się spóźnia'
   | 'zakończona';
 
-export type RuleCode = 'ogolny' | 'skomplikowany' | 'odwolawczy';
+export type RuleCode = 'ogolny' | 'skomplikowany' | 'odwolawczy' | 'szczegolny';
 
 export type LegalEffect = 'zawieszenie' | 'reset' | 'brak';
 

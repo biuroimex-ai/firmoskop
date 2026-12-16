@@ -63,6 +63,8 @@ export default function Sidebar({
   plan = 'pro',
 }: SidebarProps) {
   const rolesAllowed = canUseRoles(plan);
+  // Audyt 16.12: symulator roli i zmiana daty KPA tylko w trybie demonstracyjnym (lokalnym)
+  const demoTools = isLocalMode();
   // Mobile: narzędzia (rola, data KPA, motyw) zwinięte, aby zostało jak najwięcej miejsca na menu
   const [toolsOpen, setToolsOpen] = useState(false);
   useEffect(() => {
@@ -105,7 +107,7 @@ export default function Sidebar({
       </div>
 
       {/* Role Switcher */}
-      <div id="eisma-nav-tools-a" className={`${toolsOpen ? 'block' : 'hidden'} lg:block order-3 lg:order-none px-4 py-3 lg:py-4 border-b shrink-0 ${isDarkMode ? 'border-white/10 bg-[#111111]' : 'border-slate-200 bg-[#f3f4f6]'}`}>
+      <div hidden={!demoTools} id="eisma-nav-tools-a" className={`${toolsOpen ? 'block' : 'hidden'} lg:block order-3 lg:order-none px-4 py-3 lg:py-4 border-b shrink-0 ${isDarkMode ? 'border-white/10 bg-[#111111]' : 'border-slate-200 bg-[#f3f4f6]'}`}>
         <label className={`block text-[11px] font-semibold tracking-wider uppercase mb-2 ${isDarkMode ? 'text-zinc-400' : 'text-slate-600'}`}>
           <span className="flex items-center gap-1">
             <UserCheck className="w-3 h-3 text-amber-500" /> Symulator Roli {!rolesAllowed && <ProBadge className="ml-1" />}
@@ -144,9 +146,9 @@ export default function Sidebar({
           }`}
         >
           <SlidersHorizontal className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-          <span className="shrink-0">Rola · data KPA · motyw</span>
+          <span className="shrink-0">{demoTools ? 'Rola · data KPA · motyw' : 'Motyw'}</span>
           <span className={`ml-auto truncate font-mono text-[10px] ${isDarkMode ? 'text-zinc-500' : 'text-slate-500'}`}>
-            {toolsOpen ? 'zwiń' : (roles.find((r) => r.value === currentRole)?.label || '') + ' · ' + testDateStr}
+            {toolsOpen ? 'zwiń' : demoTools ? (roles.find((r) => r.value === currentRole)?.label || '') + ' · ' + testDateStr : ''}
           </span>
           <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${toolsOpen ? 'rotate-180' : ''}`} />
         </button>
@@ -176,7 +178,7 @@ export default function Sidebar({
               <Icon className={`w-4 h-4 shrink-0 ${isActive ? (isDarkMode ? 'text-amber-500' : 'text-white') : (isDarkMode ? 'text-slate-400' : 'text-[#4b5563]')}`} />
               <span className="truncate">{item.name}</span>
               {lockReason(plan, item.id) && (
-                <ProBadge className="ml-auto shrink-0" label={lockReason(plan, item.id) === 'pro' ? 'PRO' : 'PLAN'} />
+                <ProBadge className="ml-auto shrink-0" label={lockReason(plan, item.id) === 'pro' ? 'PRO' : lockReason(plan, item.id) === 'account' ? 'KONTO' : 'PLAN'} />
               )}
             </button>
           );
@@ -187,10 +189,10 @@ export default function Sidebar({
       <div className={`p-3 lg:p-4 border-t space-y-3 shrink-0 order-4 lg:order-none ${isDarkMode ? 'border-white/10 bg-[#111111]' : 'border-slate-200 bg-[#f3f4f6]'}`}>
           {/* Mobile: data KPA i motyw chowają się razem z symulatorem roli */}
           <div id="eisma-nav-tools-b" className={`${toolsOpen ? 'block' : 'hidden'} lg:block space-y-3`}>
-        {/* Dynamic Mock Time System */}
-        <div className="space-y-1.5">
+        {/* Data do symulacji terminów — tylko tryb demonstracyjny */}
+        <div className="space-y-1.5" hidden={!demoTools}>
           <label className={`text-[11px] font-semibold tracking-wider uppercase flex items-center gap-1 ${isDarkMode ? 'text-slate-400' : 'text-slate-600 font-bold'}`}>
-            <CalendarDays className="w-3 h-3 text-amber-500" /> Data systemowa (KPA)
+            <CalendarDays className="w-3 h-3 text-amber-500" /> Data symulacji (demo)
           </label>
           <input
             type="date"

@@ -54,6 +54,7 @@ import { auth, db, handleFirestoreError, OperationType } from './utils/firebase'
 import { collection, onSnapshot, setDoc, doc, deleteDoc, getDocs, isLocalMode, LOCAL_UID, setStorageMode } from './utils/dataStore';
 import Login from './components/Login';
 import Landing from './components/Landing'; // S17: publiczna strona startowa
+import LegalPage, { legalDocFromPath } from './components/LegalPage'; // audyt 16.12: /regulamin, /polityka-prywatnosci
 import { SecurityKeyGate, SecurityKeySettings } from './components/SecurityKey';
 import { isSecondFactorRequired, isSessionVerified, clearAllSessions } from './utils/webauthn';
 import WelcomeCard from './components/WelcomeCard';
@@ -96,7 +97,17 @@ export default function App() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   });
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(true);
+  // Audyt 16.12: motyw zapamiętany na urządzeniu, a przy pierwszej wizycie zgodny z ustawieniem systemu
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('eisma_theme');
+      if (saved === 'dark' || saved === 'light') return saved === 'dark';
+      return window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false;
+    } catch { return false; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem('eisma_theme', isDarkMode ? 'dark' : 'light'); } catch { /* brak pamięci */ }
+  }, [isDarkMode]);
   // M1: stan wysuwanego menu na mobile/tablet
   const [isMobileNavOpen, setIsMobileNavOpen] = useState<boolean>(false);
 
@@ -123,6 +134,14 @@ export default function App() {
   useEffect(() => {
     if (!canUseRoles(planState.plan) && currentRole !== 'zarząd') setCurrentRole('zarząd');
   }, [planState.plan, currentRole]);
+
+  // Audyt 16.12: w trybie chmurowym data terminów = dzisiaj, rola = Właściciel / Zarząd (symulacja tylko w demo)
+  useEffect(() => {
+    if (isLocalMode()) return;
+    const d = new Date();
+    const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if (testDateStr !== today) setTestDateStr(today);
+  }, [user, testDateStr]);
 
   // S5: po zmianie roli moduł bez dostępu przełącza się na Dashboard
   useEffect(() => {
@@ -321,7 +340,8 @@ export default function App() {
     // S16: limit spółek w planie Start (dotyczy tylko dodawania nowych spółek)
     const isNewCompany = !companies.some((c) => c.id === co.id);
     if (isNewCompany && activeCompanies.length >= companyLimit(planState.plan)) {
-      showNotice('Limit planu Start', 'Plan Start obejmuje do 2 spółek. Aby dodać kolejną, przejdź na plan Pro (Ustawienia → Plan i płatności).');
+      if (planState.plan === 'local') showNotice('Limit trybu lokalnego', 'Tryb lokalny obejmuje 1 spółkę. Załóż konto, aby dodać kolejne (14 dni pełnej wersji Pro za darmo).');
+      else showNotice('Limit planu Start', 'Plan Start obejmuje do 2 spółek. Aby dodać kolejną, przejdź na plan Pro (Ustawienia → Plan i płatności).');
       return;
     }
     const path = `users/${user.uid}/companies/${co.id}`;
@@ -553,6 +573,12 @@ export default function App() {
   }
 
   // Wymóg logowania
+  // Audyt 16.12: dokumenty prawne pod stałymi adresami — dostępne zawsze, także bez logowania
+  const legalDoc = legalDocFromPath(window.location.pathname);
+  if (legalDoc) {
+    return <LegalPage doc={legalDoc} isDarkMode={isDarkMode} />;
+  }
+
   if (!user) {
     if (publicView === 'landing') {
       return <Landing isDarkMode={isDarkMode} onLogin={() => setPublicView('login')} onRegister={() => setPublicView('register')} />;
