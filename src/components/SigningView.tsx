@@ -276,7 +276,7 @@ export default function SigningView({ isDarkMode, cases }: ViewProps) {
           <div className="flex-1 min-w-0">
             <label className="block text-xs font-semibold mb-1" htmlFor="eisma-sig-newcase">Własny PDF dołącz do sprawy</label>
             <div className="flex gap-2">
-              <select id="eisma-sig-newcase" value={newCase || cases[0]?.id || ''} onChange={(e) => setNewCase(e.target.value)} className={'flex-1 min-w-0 px-3 py-2 rounded-lg border text-sm ' + s.input}>
+              <select aria-label="Własny PDF dołącz do sprawy" id="eisma-sig-newcase" value={newCase || cases[0]?.id || ''} onChange={(e) => setNewCase(e.target.value)} className={'flex-1 min-w-0 px-3 py-2 rounded-lg border text-sm ' + s.input}>
                 {cases.map((c) => <option key={c.id} value={c.id}>{caseLabel(c)}</option>)}
               </select>
               <button type="button" onClick={() => ownPdfRef.current?.click()} disabled={!cases.length} className={btn + 'border shrink-0 ' + s.secondary}>

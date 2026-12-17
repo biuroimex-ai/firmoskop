@@ -158,11 +158,9 @@ export default function RegistryLookup({ isDarkMode, mode, company, existing, on
               run();
             }}
           >
-            <label htmlFor="registry-id" className={'text-xs font-semibold ' + muted}>
-              Numer KRS lub NIP
-            </label>
+            <label htmlFor="registry-id" className={'text-xs font-semibold ' + muted}>Numer KRS lub NIP</label>
             <div className="flex gap-2">
-              <input id="registry-id" ref={inputRef} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="np. 0000123456 lub 5250000009" inputMode="numeric" className={input} />
+              <input aria-label="Numer KRS lub NIP" id="registry-id" ref={inputRef} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="np. 0000123456 lub 5250000009" inputMode="numeric" className={input} />
               <button type="submit" disabled={loading} className={btn + primary}>
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />} Pobierz
               </button>

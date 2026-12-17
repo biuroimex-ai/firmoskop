@@ -438,11 +438,9 @@ export default function CorporateGov({
 
               {/* Układanie Agendy */}
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
-                  Punkty Porządku obrad (Agenda)
-                </label>
+                <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">Punkty Porządku obrad (Agenda)</label>
                 <div className="flex gap-2">
-                  <input
+                  <input aria-label="Punkty Porządku obrad (Agenda)"
                     type="text"
                     value={meetAgendaItem}
                     onChange={(e) => setMeetAgendaItem(e.target.value)}
