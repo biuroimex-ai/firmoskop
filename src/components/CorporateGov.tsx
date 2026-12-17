@@ -924,7 +924,7 @@ export default function CorporateGov({
                     } shadow-xs space-y-3`}
                   >
                     <div className="flex items-center justify-between border-b border-indigo-500/10 dark:border-white/10 pb-2">
-                      <div className={`flex items-center gap-1.5 font-bold text-xs ${isDarkMode ? 'text-amber-550' : 'text-indigo-500'}`}>
+                      <div className={`flex items-center gap-1.5 font-bold text-xs ${isDarkMode ? 'text-amber-500' : 'text-indigo-500'}`}>
                         <Scale className="w-4 h-4" /> Kancelaria / Zastępca procesowy
                       </div>
                       <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 uppercase font-bold">

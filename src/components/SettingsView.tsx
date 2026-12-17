@@ -106,7 +106,7 @@ export default function SettingsView({ isDarkMode, setIsDarkMode, companies, cas
               </div>
             )}
             <div className="flex justify-between gap-3">
-              <dt className={muted}>Rola (symulator)</dt>
+              <dt className={muted}>Rola</dt>
               <dd className="font-semibold text-right">{getRoleLabel(currentRole as UserRole)}</dd>
             </div>
             <div className="flex justify-between gap-3">

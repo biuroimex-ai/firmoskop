@@ -158,3 +158,6 @@ html:not(.dark) .bg-emerald-600.text-white { background-color: #047857; }
 
 .dark .text-indigo-500 { color: var(--color-indigo-300); }
 .bg-emerald-600.text-white { background-color: #047857; }
+
+/* Przegląd 17.12: drobny szary tekst w trybie jasnym (kontrast min. 4,5:1) */
+html:not(.dark) .text-zinc-500 { color: #52525b; }

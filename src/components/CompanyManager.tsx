@@ -758,10 +758,10 @@ export default function CompanyManager({
                             </span>
                             <button
                               onClick={() => {
-                                showNotice('Pobieranie pliku', 'Symulacja pobierania pliku: ' + doc.name);
+                                showNotice('Dokument w karcie spółki', 'W karcie spółki zapisany jest wpis o dokumencie „' + doc.name + '”. Sam plik (skan lub PDF) dodasz, podejrzysz i pobierzesz w module „Dokumenty i skany”.');
                               }}
                               className="p-1.5 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-white"
-                              title="Pobierz dokument"
+                              title="Gdzie znajdę plik?"
                             >
                               <Download className="w-4 h-4" />
                             </button>

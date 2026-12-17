@@ -205,37 +205,39 @@ export default function CalendarView({
       </div>
 
       {/* Kontrolki nawigacji Kalendarza */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <button
             onClick={prevMonth}
+            aria-label="Poprzedni miesiąc"
             className={`p-2 rounded-lg border ${
               isDarkMode ? 'bg-[#0A0A0A] border-white/10' : 'bg-slate-50 border-slate-200'
-            } text-zinc-400 hover:text-white transition-colors cursor-pointer`}
+            } ${isDarkMode ? 'text-zinc-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'} transition-colors cursor-pointer`}
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <h3 className="font-bold text-lg min-w-[150px] text-center text-slate-800 dark:text-zinc-100">
+          <h3 className="font-bold text-lg min-w-[120px] sm:min-w-[150px] text-center text-slate-800 dark:text-zinc-100">
             {monthNames[selectedMonth]} {selectedYear}
           </h3>
           <button
             onClick={nextMonth}
+            aria-label="Następny miesiąc"
             className={`p-2 rounded-lg border ${
               isDarkMode ? 'bg-[#0A0A0A] border-white/10' : 'bg-slate-50 border-slate-200'
-            } text-zinc-400 hover:text-white transition-colors cursor-pointer`}
+            } ${isDarkMode ? 'text-zinc-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'} transition-colors cursor-pointer`}
           >
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
         {/* Widok miesięczny lub szczegółowa lista */}
-        <div className="flex gap-1 bg-zinc-950/40 p-1 rounded-lg border border-white/10 text-xs font-semibold">
+        <div className={`flex gap-1 p-1 rounded-lg border text-xs font-semibold ${isDarkMode ? 'bg-zinc-950/40 border-white/10' : 'bg-slate-100 border-slate-200'}`}>
           <button
             onClick={() => setViewType('month')}
             className={`px-3 py-1.5 rounded-md cursor-pointer transition-all ${
               viewType === 'month'
                 ? isDarkMode ? 'bg-amber-500 text-black font-extrabold shadow' : 'bg-indigo-600 text-white'
-                : 'text-zinc-400 hover:text-white'
+                : isDarkMode ? 'text-zinc-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Siatka miesiąca
@@ -245,7 +247,7 @@ export default function CalendarView({
             className={`px-3 py-1.5 rounded-md cursor-pointer transition-all ${
               viewType === 'week'
                 ? isDarkMode ? 'bg-amber-500 text-black font-extrabold shadow' : 'bg-indigo-600 text-white'
-                : 'text-zinc-400 hover:text-white'
+                : isDarkMode ? 'text-zinc-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Kolejne wydarzenia
@@ -256,25 +258,25 @@ export default function CalendarView({
       {/* WIDOK: WIELKI MIESIĘCZNY KALENDARZ */}
       {viewType === 'month' ? (
         <div
-          className={`p-5 rounded-2xl border ${
+          className={`p-2 sm:p-5 rounded-2xl border ${
             isDarkMode ? 'bg-[#141414] border-white/10 text-white' : 'bg-white border-slate-200 text-slate-800'
-          } shadow-sm overflow-x-auto`}
+          } shadow-sm`}
         >
           {/* Dni tygodnia nagłówek */}
-          <div className="grid grid-cols-7 gap-2 text-center text-xs font-bold text-zinc-500 mb-3 border-b border-zinc-800 pb-2 min-w-[600px]">
+          <div className={`grid grid-cols-7 gap-1 sm:gap-2 text-center text-[10px] sm:text-xs font-bold mb-2 sm:mb-3 border-b pb-2 ${isDarkMode ? 'text-zinc-400 border-white/10' : 'text-slate-600 border-slate-200'}`}>
             {daysOfWeek.map((day) => (
               <div key={day}>{day}</div>
             ))}
           </div>
 
           {/* Dni miesiąca */}
-          <div className="grid grid-cols-7 gap-2 min-w-[600px]">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2">
             {/* Puste dni przed początkiem miesiąca */}
             {Array.from({ length: firstDayIndex }).map((_, idx) => (
               <div
                 key={`empty-${idx}`}
-                className={`min-h-[100px] p-2 rounded-xl border border-dashed ${
-                  isDarkMode ? 'bg-[#0A0A0A]/40 border-white/5' : 'bg-slate-50/10 border-slate-100'
+                className={`min-h-[64px] sm:min-h-[110px] p-1 sm:p-2 rounded-lg sm:rounded-xl border border-dashed ${
+                  isDarkMode ? 'bg-[#0A0A0A]/40 border-white/5' : 'bg-slate-50 border-slate-200'
                 }`}
               />
             ))}
@@ -289,12 +291,12 @@ export default function CalendarView({
               return (
                 <div
                   key={`day-${day}`}
-                  className={`min-h-[110px] p-2 rounded-xl border flex flex-col justify-between transition-all group ${
+                  className={`min-w-0 min-h-[64px] sm:min-h-[110px] p-1 sm:p-2 rounded-lg sm:rounded-xl border flex flex-col justify-between transition-all group ${
                     isToday
-                      ? isDarkMode ? 'border-amber-500 bg-amber-500/10 shadow-sm' : 'border-indigo-500 bg-indigo-500/5'
+                      ? isDarkMode ? 'border-amber-500 bg-amber-500/10 shadow-sm' : 'border-indigo-600 bg-indigo-50'
                       : isDarkMode
                       ? 'border-white/10 bg-[#0A0A0A]/30 hover:border-white/20'
-                      : 'border-slate-100 bg-slate-50/25 hover:border-slate-200'
+                      : 'border-slate-200 bg-white hover:border-slate-400'
                   }`}
                 >
                   <div className="flex justify-between items-center mb-1">
@@ -302,14 +304,14 @@ export default function CalendarView({
                       className={`text-xs font-mono font-bold w-5 h-5 rounded-full flex items-center justify-center ${
                         isToday
                           ? isDarkMode ? 'bg-amber-500 text-black font-extrabold' : 'bg-indigo-600 text-white'
-                          : 'text-zinc-600 dark:text-zinc-300'
+                          : isDarkMode ? 'text-zinc-300' : 'text-slate-700'
                       }`}
                     >
                       {day}
                     </span>
                     {dateEvents.length > 0 && (
                       <span className={`w-1.5 h-1.5 rounded-full group-hover:animate-ping ${
-                        isDarkMode ? 'bg-amber-500' : 'bg-indigo-550 dark:bg-indigo-400'
+                        isDarkMode ? 'bg-amber-500' : 'bg-indigo-600'
                       }`} />
                     )}
                   </div>
@@ -323,7 +325,7 @@ export default function CalendarView({
                         onClick={() => {
                           showNotice(ev.title, ev.description + '\n\nTermin: ' + ev.date);
                         }}
-                        className={`text-[9px] font-semibold px-1 rounded border leading-tight truncate cursor-pointer transition-colors ${ev.color}`}
+                        className={`text-[8px] sm:text-[9px] font-semibold px-0.5 sm:px-1 rounded border leading-tight truncate cursor-pointer transition-colors ${ev.color}`}
                       >
                         {ev.title.split(': ')[1] || ev.title}
                       </div>

@@ -58,7 +58,7 @@ export default function WelcomeCard({ isDarkMode }: WelcomeCardProps) {
         </li>
         <li className="flex items-start gap-2">
           <UserCheck className="w-4 h-4 mt-0.5 text-amber-500 shrink-0" />
-          <span><b>Symulator roli</b> (menu po lewej) zmienia perspektywę i zakres uprawnień.</span>
+          <span><b>Ustawienia</b> — kopia danych, klucz sprzętowy (YubiKey) oraz plan i płatności.</span>
         </li>
         <li className="flex items-start gap-2">
           <CalendarClock className="w-4 h-4 mt-0.5 text-amber-500 shrink-0" />

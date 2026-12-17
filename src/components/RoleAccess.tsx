@@ -79,7 +79,7 @@ export function RolesMatrix({ currentRole, isDarkMode }: MatrixProps) {
         <h3 className="text-base font-bold">Role i uprawnienia</h3>
       </div>
       <p className={'text-xs mb-4 ' + muted}>
-        Aktualna rola: <strong>{getRoleLabel(currentRole)}</strong>. Zmienisz ją w „Symulatorze roli” w menu. Ograniczenia działają w interfejsie; pełna ochrona danych po stronie serwera jest planowana w Sprincie 13.
+        Aktualna rola: <strong>{getRoleLabel(currentRole)}</strong>. W trybie demonstracyjnym (bez konta) możesz ją zmienić w „Symulatorze roli” w menu i sprawdzić, co widzi każda rola. Zapraszanie użytkowników z rolami pojawi się w planie Pro.
       </p>
       <div className="overflow-x-auto">
         <table className="w-full text-xs border-collapse min-w-[640px]">

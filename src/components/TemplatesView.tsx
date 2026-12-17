@@ -249,7 +249,7 @@ export default function TemplatesView({ isDarkMode, companies, cases, testDateSt
             isDarkMode ? 'border-white/10 bg-[#0A0A0A]/30' : 'border-zinc-800 bg-zinc-950/20'
           }`}>
             <div className="flex items-center gap-2">
-              <FileText className={`w-5 h-5 ${isDarkMode ? 'text-amber-550' : 'text-indigo-500'}`} />
+              <FileText className={`w-5 h-5 ${isDarkMode ? 'text-amber-500' : 'text-indigo-500'}`} />
               <div>
                 <h3 className="font-bold text-sm text-slate-800 dark:text-zinc-100">{selectedTemplate.title}</h3>
                 <span className="text-[10px] text-slate-600 dark:text-zinc-400 font-mono">Wzór pisma do uzupełnienia</span>
