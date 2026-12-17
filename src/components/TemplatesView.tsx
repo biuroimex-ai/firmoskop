@@ -175,7 +175,7 @@ export default function TemplatesView({ isDarkMode, companies, cases, testDateSt
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Miejsce sporządzenia</label>
-                <input
+                <input aria-label="Miejsce sporządzenia"
                   type="text"
                   value={placePlace}
                   onChange={(e) => setPlacePlace(e.target.value)}
@@ -184,7 +184,7 @@ export default function TemplatesView({ isDarkMode, companies, cases, testDateSt
               </div>
               <div>
                 <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Data upływu terminu</label>
-                <input
+                <input aria-label="Data upływu terminu"
                   type="date"
                   value={customTerm}
                   onChange={(e) => setCustomTerm(e.target.value)}
@@ -195,7 +195,7 @@ export default function TemplatesView({ isDarkMode, companies, cases, testDateSt
 
             <div>
               <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Spółka z o.o. (Nadawca)</label>
-              <input
+              <input aria-label="Spółka z o.o. (Nadawca)"
                 type="text"
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
@@ -205,7 +205,7 @@ export default function TemplatesView({ isDarkMode, companies, cases, testDateSt
 
             <div>
               <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Urząd prowadzący (Odbiorca)</label>
-              <input
+              <input aria-label="Urząd prowadzący (Odbiorca)"
                 type="text"
                 value={authorityName}
                 onChange={(e) => setAuthorityName(e.target.value)}
@@ -216,7 +216,7 @@ export default function TemplatesView({ isDarkMode, companies, cases, testDateSt
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Sygnatura sprawy</label>
-                <input
+                <input aria-label="Sygnatura sprawy"
                   type="text"
                   value={signature}
                   onChange={(e) => setSignature(e.target.value)}
@@ -225,7 +225,7 @@ export default function TemplatesView({ isDarkMode, companies, cases, testDateSt
               </div>
               <div>
                 <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Data wniesienia</label>
-                <input
+                <input aria-label="Data wniesienia"
                   type="date"
                   value={filingDate}
                   onChange={(e) => setFilingDate(e.target.value)}
@@ -307,7 +307,7 @@ export default function TemplatesView({ isDarkMode, companies, cases, testDateSt
 
           {/* Edytor / Podgląd tekstu */}
           <div className="p-6 flex-1 flex flex-col">
-            <textarea
+            <textarea aria-label="Treść pisma"
               value={compiledText}
               onChange={(e) => setCompiledText(e.target.value)}
               className="w-full flex-1 min-h-[400px] bg-zinc-950/35 border-0 text-xs font-mono p-4 rounded-xl leading-relaxed outline-none resize-none overflow-y-auto"

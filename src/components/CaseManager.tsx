@@ -259,7 +259,7 @@ export default function CaseManager({
                 <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                   Nazwa sprawy / Nazwa merytoryczna *
                 </label>
-                <input
+                <input aria-label="Nazwa sprawy / Nazwa merytoryczna"
                   type="text"
                   required
                   value={title}
@@ -269,12 +269,12 @@ export default function CaseManager({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Spółka z o.o. *
                   </label>
-                  <select
+                  <select aria-label="Spółka z o.o."
                     value={coId}
                     onChange={(e) => setCoId(e.target.value)}
                     className="w-full text-xs rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none"
@@ -290,7 +290,7 @@ export default function CaseManager({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Sygnatura akt urzędowa *
                   </label>
-                  <input
+                  <input aria-label="Sygnatura akt urzędowa"
                     type="text"
                     required
                     value={signature}
@@ -301,12 +301,12 @@ export default function CaseManager({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Organ prowadzący / Urząd *
                   </label>
-                  <input
+                  <input aria-label="Organ prowadzący / Urząd"
                     type="text"
                     required
                     value={authority}
@@ -319,7 +319,7 @@ export default function CaseManager({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Kategoria sprawy
                   </label>
-                  <input
+                  <input aria-label="Kategoria sprawy"
                     type="text"
                     value={caseType}
                     onChange={(e) => setCaseType(e.target.value)}
@@ -332,12 +332,12 @@ export default function CaseManager({
 
             {/* Prawe pola oraz asystent KPA */}
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Reguła terminu (Art. 35 KPA) *
                   </label>
-                  <select
+                  <select aria-label="Reguła terminu (Art. 35 KPA)"
                     value={ruleCode}
                     onChange={(e) => setRuleCode(e.target.value as RuleCode)}
                     className="w-full text-xs rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none"
@@ -362,7 +362,7 @@ export default function CaseManager({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Kanał doręczenia
                   </label>
-                  <select
+                  <select aria-label="Kanał doręczenia"
                     value={channel}
                     onChange={(e) => setChannel(e.target.value as DeliveryChannel)}
                     className="w-full text-xs rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none"
@@ -378,7 +378,7 @@ export default function CaseManager({
                 <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                   Data wniesienia pisma *
                 </label>
-                <input
+                <input aria-label="Data wniesienia pisma"
                   type="date"
                   required
                   value={filingDate}
@@ -431,7 +431,7 @@ export default function CaseManager({
             <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
               Opis wprowadzający / Notatka do wniosku
             </label>
-            <textarea
+            <textarea aria-label="Opis wprowadzający / Notatka do wniosku"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="np. Złożony wniosek o zgodę na usunięcie drzew. Kaucja wpłacona na konto depozytowe urzędu."
@@ -466,7 +466,7 @@ export default function CaseManager({
         <div className="flex flex-col sm:flex-row gap-3 flex-1">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-2.5 w-4 h-4 text-zinc-400" />
-            <input
+            <input aria-label="Szukaj po nazwie, sygnaturze lub urzędzie..."
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -475,7 +475,7 @@ export default function CaseManager({
             />
           </div>
 
-          <select
+          <select aria-label="Filtr statusu sprawy"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="text-xs rounded-lg p-2 bg-zinc-950 border border-zinc-800 text-white outline-none font-medium"
@@ -488,7 +488,7 @@ export default function CaseManager({
             <option value="zakończona">Zakończona</option>
           </select>
 
-          <select
+          <select aria-label="Filtr spółki"
             value={companyFilter}
             onChange={(e) => setCompanyFilter(e.target.value)}
             className="text-xs rounded-lg p-2 bg-zinc-950 border border-zinc-800 text-white outline-none font-medium max-w-xs"

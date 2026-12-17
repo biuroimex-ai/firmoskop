@@ -113,7 +113,7 @@ export default function Sidebar({
             <UserCheck className="w-3 h-3 text-amber-500" /> Symulator Roli {!rolesAllowed && <ProBadge className="ml-1" />}
           </span>
         </label>
-        <select
+        <select aria-label="Symulator Roli"
           value={currentRole}
           onChange={(e) => setCurrentRole(e.target.value as UserRole)}
           disabled={!rolesAllowed}
@@ -147,7 +147,7 @@ export default function Sidebar({
         >
           <SlidersHorizontal className="w-3.5 h-3.5 text-amber-500 shrink-0" />
           <span className="shrink-0">{demoTools ? 'Rola · data KPA · motyw' : 'Motyw'}</span>
-          <span className={`ml-auto truncate font-mono text-[10px] ${isDarkMode ? 'text-zinc-500' : 'text-slate-500'}`}>
+          <span className={`ml-auto truncate font-mono text-[10px] ${isDarkMode ? 'text-zinc-400' : 'text-slate-600'}`}>
             {toolsOpen ? 'zwiń' : demoTools ? (roles.find((r) => r.value === currentRole)?.label || '') + ' · ' + testDateStr : ''}
           </span>
           <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${toolsOpen ? 'rotate-180' : ''}`} />
@@ -194,7 +194,7 @@ export default function Sidebar({
           <label className={`text-[11px] font-semibold tracking-wider uppercase flex items-center gap-1 ${isDarkMode ? 'text-slate-400' : 'text-slate-600 font-bold'}`}>
             <CalendarDays className="w-3 h-3 text-amber-500" /> Data symulacji (demo)
           </label>
-          <input
+          <input aria-label="Data symulacji (demo)"
             type="date"
             value={testDateStr}
             onChange={(e) => setTestDateStr(e.target.value)}

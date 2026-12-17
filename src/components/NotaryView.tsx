@@ -276,7 +276,7 @@ export default function NotaryView({ isDarkMode, companies, testDateStr, saveCom
                 ))}
               </ul>
               <div className="flex gap-2">
-                <input value={newItem} onChange={(e) => setNewItem(e.target.value)} placeholder="Dodatkowy dokument lub krok" className={input} />
+                <input aria-label="Dodatkowy dokument lub krok" value={newItem} onChange={(e) => setNewItem(e.target.value)} placeholder="Dodatkowy dokument lub krok" className={input} />
                 <button
                   type="button"
                   onClick={() => {

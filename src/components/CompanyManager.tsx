@@ -212,7 +212,7 @@ export default function CompanyManager({
                 <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                   Pełna nazwa spółki *
                 </label>
-                <input
+                <input aria-label="Pełna nazwa spółki"
                   type="text"
                   required
                   value={newName}
@@ -227,7 +227,7 @@ export default function CompanyManager({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     KRS * (10 cyfr)
                   </label>
-                  <input
+                  <input aria-label="KRS (10 cyfr)"
                     type="text"
                     required
                     maxLength={10}
@@ -241,7 +241,7 @@ export default function CompanyManager({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     NIP * (10 cyfr)
                   </label>
-                  <input
+                  <input aria-label="NIP (10 cyfr)"
                     type="text"
                     required
                     maxLength={10}
@@ -258,7 +258,7 @@ export default function CompanyManager({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     REGON (9 cyfr)
                   </label>
-                  <input
+                  <input aria-label="REGON (9 cyfr)"
                     type="text"
                     maxLength={9}
                     value={newRegon}
@@ -271,7 +271,7 @@ export default function CompanyManager({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Status
                   </label>
-                  <select
+                  <select aria-label="Status"
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value as CompanyStatus)}
                     className="w-full text-xs rounded p-2 bg-zinc-900 border border-zinc-700 text-white outline-none"
@@ -287,7 +287,7 @@ export default function CompanyManager({
                 <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                   Adres rejestrowy spółki
                 </label>
-                <input
+                <input aria-label="Adres rejestrowy spółki"
                   type="text"
                   value={newAddress}
                   onChange={(e) => setNewAddress(e.target.value)}
@@ -302,7 +302,7 @@ export default function CompanyManager({
                   Zarząd i Wspólnicy (Karta startowa)
                 </span>
                 <div className="space-y-2">
-                  <input
+                  <input aria-label="Wspólnik: Nazwisko / Nazwa firmy"
                     type="text"
                     placeholder="Wspólnik: Nazwisko / Nazwa firmy"
                     value={tempShareholders[0].name}
@@ -313,7 +313,7 @@ export default function CompanyManager({
                     }}
                     className="w-full text-xs rounded p-1.5 bg-zinc-900 border border-zinc-700 text-white"
                   />
-                  <input
+                  <input aria-label="Członek zarządu: Nazwisko"
                     type="text"
                     placeholder="Członek zarządu: Nazwisko"
                     value={tempBoard[0].name}

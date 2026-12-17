@@ -392,7 +392,7 @@ export default function CaseTimeline({
               <label className={`block font-semibold text-zinc-400 uppercase mb-1 ${isFullscreen ? 'text-xs md:text-sm' : 'text-[11px]'}`}>
                 Typ zdarzenia KPA *
               </label>
-              <select
+              <select aria-label="Typ zdarzenia KPA"
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value as TimelineEventType)}
                 className={`w-full rounded p-2 bg-zinc-950 border border-zinc-800 text-white select-none outline-none ${fsSmall}`}
@@ -409,7 +409,7 @@ export default function CaseTimeline({
               <label className={`block font-semibold text-zinc-400 uppercase mb-1 ${isFullscreen ? 'text-xs md:text-sm' : 'text-[11px]'}`}>
                 Data zdarzenia *
               </label>
-              <input
+              <input aria-label="Data zdarzenia"
                 type="date"
                 required
                 value={eventDate}
@@ -422,7 +422,7 @@ export default function CaseTimeline({
               <label className={`block font-semibold text-zinc-400 uppercase mb-1 ${isFullscreen ? 'text-xs md:text-sm' : 'text-[11px]'}`}>
                 Kanał doręczenia pisma
               </label>
-              <select
+              <select aria-label="Kanał doręczenia pisma"
                 value={channel}
                 onChange={(e) => setChannel(e.target.value as DeliveryChannel)}
                 className={`w-full rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none ${fsSmall}`}
@@ -438,7 +438,7 @@ export default function CaseTimeline({
             <label className={`block font-semibold text-zinc-400 uppercase mb-1 ${isFullscreen ? 'text-xs md:text-sm' : 'text-[11px]'}`}>
               Odnośna nazwa załącznika (.pdf / .xml)
             </label>
-            <input
+            <input aria-label="Odnośna nazwa załącznika (.pdf / .xml)"
               type="text"
               value={attachment}
               onChange={(e) => setAttachment(e.target.value)}
@@ -451,7 +451,7 @@ export default function CaseTimeline({
             <label className={`block font-semibold text-zinc-400 uppercase mb-1 ${isFullscreen ? 'text-xs md:text-sm' : 'text-[11px]'}`}>
               Szczegółowe notatki, wezwania, zawiadomienia
             </label>
-            <textarea
+            <textarea aria-label="Szczegółowe notatki, wezwania, zawiadomienia"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="np. Urząd wydał postanowienie o nałożeniu obowiązku uzupełnienia projektu o opinię rzeczoznawcy ds. zabezpieczeń ppoż."
@@ -616,7 +616,7 @@ export default function CaseTimeline({
                 <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                   Typ zdarzenia KPA
                 </label>
-                <select
+                <select aria-label="Typ zdarzenia KPA"
                   value={editType}
                   onChange={(e) => {
                     const val = e.target.value as TimelineEventType;
@@ -641,7 +641,7 @@ export default function CaseTimeline({
                 <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                   Data zdarzenia *
                 </label>
-                <input
+                <input aria-label="Data zdarzenia"
                   type="date"
                   required
                   value={editDate}
@@ -654,7 +654,7 @@ export default function CaseTimeline({
                 <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                   Kanał doręczenia
                 </label>
-                <select
+                <select aria-label="Kanał doręczenia"
                   value={editChannel}
                   onChange={(e) => setEditChannel(e.target.value as DeliveryChannel)}
                   className="w-full rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none text-sm"
@@ -669,7 +669,7 @@ export default function CaseTimeline({
                 <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                   Opis / notatka wezwania
                 </label>
-                <textarea
+                <textarea aria-label="Opis / notatka wezwania"
                   required
                   value={editNotes}
                   onChange={(e) => setEditNotes(e.target.value)}
@@ -684,7 +684,7 @@ export default function CaseTimeline({
                   <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                     Wpływ na termin KPA
                   </label>
-                  <select
+                  <select aria-label="Wpływ na termin KPA"
                     value={editEffect}
                     onChange={(e) => setEditEffect(e.target.value as LegalEffect)}
                     className="w-full rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none text-sm"
@@ -698,7 +698,7 @@ export default function CaseTimeline({
                   <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                     Podstawa prawna
                   </label>
-                  <input
+                  <input aria-label="Podstawa prawna"
                     type="text"
                     value={editBasis}
                     onChange={(e) => setEditBasis(e.target.value)}
@@ -711,7 +711,7 @@ export default function CaseTimeline({
                 <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                   Załącznik
                 </label>
-                <input
+                <input aria-label="Załącznik"
                   type="text"
                   value={editAttachment}
                   onChange={(e) => setEditAttachment(e.target.value)}

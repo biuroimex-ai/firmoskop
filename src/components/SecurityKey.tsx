@@ -110,7 +110,7 @@ export function SecurityKeyGate({ uid, isDarkMode, onVerified, onSignOut }: Gate
           ) : (
             <form onSubmit={submitCode} className="flex flex-col sm:flex-row gap-2">
               <label className="sr-only" htmlFor="eisma-rc">Kod zapasowy</label>
-              <input
+              <input aria-label="Kod zapasowy"
                 id="eisma-rc"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
@@ -257,7 +257,7 @@ export function SecurityKeySettings({ uid, userLabel, isDarkMode }: SettingsProp
 
       <div className="flex flex-col sm:flex-row gap-2 mb-4">
         <label className="sr-only" htmlFor="eisma-keyname">Nazwa klucza</label>
-        <input
+        <input aria-label="Nazwa klucza"
           id="eisma-keyname"
           value={keyName}
           onChange={(e) => setKeyName(e.target.value)}

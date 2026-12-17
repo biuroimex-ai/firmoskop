@@ -127,12 +127,12 @@ export function PrepareForSigning({ open, onClose, isDarkMode, text, defaultTitl
         {!done ? (
           <>
             <label className="block text-xs font-semibold mb-1" htmlFor="eisma-prep-case">Sprawa</label>
-            <select id="eisma-prep-case" value={caseId} onChange={(e) => setCaseId(e.target.value)} className={'w-full mb-3 px-3 py-2 rounded-lg border text-sm ' + s.input}>
+            <select aria-label="Sprawa" id="eisma-prep-case" value={caseId} onChange={(e) => setCaseId(e.target.value)} className={'w-full mb-3 px-3 py-2 rounded-lg border text-sm ' + s.input}>
               {cases.length === 0 && <option value="">Brak spraw — dodaj sprawę w module Sprawy KPA</option>}
               {cases.map((c) => <option key={c.id} value={c.id}>{caseLabel(c)}</option>)}
             </select>
             <label className="block text-xs font-semibold mb-1" htmlFor="eisma-prep-title-in">Tytuł dokumentu</label>
-            <input id="eisma-prep-title-in" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} className={'w-full mb-3 px-3 py-2 rounded-lg border text-sm ' + s.input} />
+            <input aria-label="Tytuł dokumentu" id="eisma-prep-title-in" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} className={'w-full mb-3 px-3 py-2 rounded-lg border text-sm ' + s.input} />
             <p className={'text-xs mb-4 ' + s.muted}>
               PDF powstaje w przeglądarce z bieżącej treści pisma i zostaje zapisany przy sprawie na tym urządzeniu. Nigdzie go nie wysyłamy.
             </p>
@@ -268,7 +268,7 @@ export default function SigningView({ isDarkMode, cases }: ViewProps) {
         <div className="flex flex-col lg:flex-row gap-3 lg:items-end">
           <div className="flex-1 min-w-0">
             <label className="block text-xs font-semibold mb-1" htmlFor="eisma-sig-filter">Pokaż dokumenty</label>
-            <select id="eisma-sig-filter" value={filter} onChange={(e) => setFilter(e.target.value)} className={'w-full px-3 py-2 rounded-lg border text-sm ' + s.input}>
+            <select aria-label="Pokaż dokumenty" id="eisma-sig-filter" value={filter} onChange={(e) => setFilter(e.target.value)} className={'w-full px-3 py-2 rounded-lg border text-sm ' + s.input}>
               <option value="all">Wszystkie sprawy</option>
               {cases.map((c) => <option key={c.id} value={c.id}>{caseLabel(c)}</option>)}
             </select>
@@ -342,7 +342,7 @@ export default function SigningView({ isDarkMode, cases }: ViewProps) {
               <div className={'p-3 rounded-lg border mb-3 ' + s.inner}>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <label className="text-xs font-semibold" htmlFor={'m-' + d.id}>Sposób podpisu:</label>
-                  <select id={'m-' + d.id} value={d.method || ''} onChange={(e) => save({ ...d, method: (e.target.value || undefined) as SignMethod | undefined })} className={'px-2 py-1 rounded-lg border text-xs ' + s.input}>
+                  <select aria-label="Sposób podpisu:" id={'m-' + d.id} value={d.method || ''} onChange={(e) => save({ ...d, method: (e.target.value || undefined) as SignMethod | undefined })} className={'px-2 py-1 rounded-lg border text-xs ' + s.input}>
                     <option value="">— wybierz —</option>
                     <option value="mobywatel">mObywatel (bezpłatnie, 5 / miesiąc)</option>
                     <option value="kwalifikowany">Zewnętrzny dostawca podpisu kwalifikowanego</option>
@@ -455,16 +455,16 @@ function SendDialog({ doc, isDarkMode, recipientHint, onClose, onSave }: {
       <div className={'w-full max-w-md p-5 rounded-2xl border shadow-xl ' + s.card}>
         <h2 id="eisma-send-title" className="text-base font-bold mb-3 flex items-center gap-2"><Send className={'w-5 h-5 ' + s.accent} /> Dane wysyłki</h2>
         <label className="block text-xs font-semibold mb-1" htmlFor="eisma-send-date">Data wysłania</label>
-        <input id="eisma-send-date" type="date" value={sentAt} onChange={(e) => setSentAt(e.target.value)} className={'w-full mb-3 px-3 py-2 rounded-lg border text-sm ' + s.input} />
+        <input aria-label="Data wysłania" id="eisma-send-date" type="date" value={sentAt} onChange={(e) => setSentAt(e.target.value)} className={'w-full mb-3 px-3 py-2 rounded-lg border text-sm ' + s.input} />
         <label className="block text-xs font-semibold mb-1" htmlFor="eisma-send-ch">Kanał</label>
-        <select id="eisma-send-ch" value={channel} onChange={(e) => setChannel(e.target.value as SigningDoc['channel'])} className={'w-full mb-3 px-3 py-2 rounded-lg border text-sm ' + s.input}>
+        <select aria-label="Kanał" id="eisma-send-ch" value={channel} onChange={(e) => setChannel(e.target.value as SigningDoc['channel'])} className={'w-full mb-3 px-3 py-2 rounded-lg border text-sm ' + s.input}>
           <option value="e-doreczenia">e-Doręczenia</option>
           <option value="epuap">ePUAP</option>
           <option value="poczta">Poczta / osobiście</option>
           <option value="inny">Inny</option>
         </select>
         <label className="block text-xs font-semibold mb-1" htmlFor="eisma-send-to">Odbiorca (urząd lub adres do doręczeń elektronicznych)</label>
-        <input id="eisma-send-to" value={recipient} onChange={(e) => setRecipient(e.target.value)} maxLength={160} className={'w-full mb-4 px-3 py-2 rounded-lg border text-sm ' + s.input} />
+        <input aria-label="Odbiorca (urząd lub adres do doręczeń elektronicznych)" id="eisma-send-to" value={recipient} onChange={(e) => setRecipient(e.target.value)} maxLength={160} className={'w-full mb-4 px-3 py-2 rounded-lg border text-sm ' + s.input} />
         <div className="flex justify-end gap-2">
           <button type="button" onClick={onClose} className={btn + 'border ' + s.secondary}>Anuluj</button>
           <button

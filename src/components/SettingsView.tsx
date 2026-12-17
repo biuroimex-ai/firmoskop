@@ -143,16 +143,16 @@ export default function SettingsView({ isDarkMode, setIsDarkMode, companies, cas
             <form onSubmit={changePassword} className="space-y-3">
               <div>
                 <label className="block text-xs font-semibold mb-1" htmlFor="st-pw-cur">Obecne hasło</label>
-                <input id="st-pw-cur" type="password" autoComplete="current-password" value={currentPw} onChange={(e) => setCurrentPw(e.target.value)} className={'w-full px-3 py-2 rounded-lg border text-sm ' + input} />
+                <input aria-label="Obecne hasło" id="st-pw-cur" type="password" autoComplete="current-password" value={currentPw} onChange={(e) => setCurrentPw(e.target.value)} className={'w-full px-3 py-2 rounded-lg border text-sm ' + input} />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold mb-1" htmlFor="st-pw-new">Nowe hasło (min. 8 znaków)</label>
-                  <input id="st-pw-new" type="password" autoComplete="new-password" value={newPw} onChange={(e) => setNewPw(e.target.value)} className={'w-full px-3 py-2 rounded-lg border text-sm ' + input} />
+                  <input aria-label="Nowe hasło (min. 8 znaków)" id="st-pw-new" type="password" autoComplete="new-password" value={newPw} onChange={(e) => setNewPw(e.target.value)} className={'w-full px-3 py-2 rounded-lg border text-sm ' + input} />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold mb-1" htmlFor="st-pw-rep">Powtórz nowe hasło</label>
-                  <input id="st-pw-rep" type="password" autoComplete="new-password" value={repeatPw} onChange={(e) => setRepeatPw(e.target.value)} className={'w-full px-3 py-2 rounded-lg border text-sm ' + input} />
+                  <input aria-label="Powtórz nowe hasło" id="st-pw-rep" type="password" autoComplete="new-password" value={repeatPw} onChange={(e) => setRepeatPw(e.target.value)} className={'w-full px-3 py-2 rounded-lg border text-sm ' + input} />
                 </div>
               </div>
               {pwMsg && <p role="status" className={'text-sm ' + (pwMsg.ok ? 'text-emerald-500' : 'text-red-500')}>{pwMsg.text}</p>}

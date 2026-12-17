@@ -285,7 +285,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Tytuł Uchwały *
                   </label>
-                  <input
+                  <input aria-label="Tytuł Uchwały"
                     type="text"
                     required
                     value={resTitle}
@@ -298,7 +298,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Korpus Spółki *
                   </label>
-                  <select
+                  <select aria-label="Korpus Spółki"
                     value={resCoId}
                     onChange={(e) => setResCoId(e.target.value)}
                     className="w-full text-xs rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none"
@@ -317,7 +317,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Typ uchwały
                   </label>
-                  <select
+                  <select aria-label="Typ uchwały"
                     value={resType}
                     onChange={(e) => setResType(e.target.value as any)}
                     className="w-full text-xs rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none"
@@ -330,7 +330,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Głosy Za (projekt)
                   </label>
-                  <input
+                  <input aria-label="Głosy Za (projekt)"
                     type="number"
                     min={0}
                     value={resVotesFor}
@@ -342,7 +342,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Głosy Przeciw (projekt)
                   </label>
-                  <input
+                  <input aria-label="Głosy Przeciw (projekt)"
                     type="number"
                     min={0}
                     value={resVotesAgainst}
@@ -356,7 +356,7 @@ export default function CorporateGov({
                 <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                   Treść merytoryczna / Postanowienia szczegółowe *
                 </label>
-                <textarea
+                <textarea aria-label="Treść merytoryczna / Postanowienia szczegółowe"
                   required
                   rows={4}
                   value={resBody}
@@ -395,7 +395,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Nazwa Zgromadzenia / Temat *
                   </label>
-                  <input
+                  <input aria-label="Nazwa Zgromadzenia / Temat"
                     type="text"
                     required
                     value={meetTitle}
@@ -408,7 +408,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Dla spółki *
                   </label>
-                  <select
+                  <select aria-label="Dla spółki"
                     value={meetCoId}
                     onChange={(e) => setMeetCoId(e.target.value)}
                     className="w-full text-xs rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none"
@@ -426,7 +426,7 @@ export default function CorporateGov({
                 <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                   Planowana Data i Godzina *
                 </label>
-                <input
+                <input aria-label="Planowana Data i Godzina"
                   type="text"
                   required
                   value={meetDate}
@@ -504,7 +504,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Spółka mocodawca *
                   </label>
-                  <select
+                  <select aria-label="Spółka mocodawca"
                     value={poaCoId}
                     onChange={(e) => setPoaCoId(e.target.value)}
                     className="w-full text-xs rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none"
@@ -520,7 +520,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Nazwisko/Nazwa Pełnomocnika *
                   </label>
-                  <input
+                  <input aria-label="Nazwisko/Nazwa Pełnomocnika"
                     type="text"
                     required
                     value={poaName}
@@ -536,7 +536,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Kancelaria / Instytucja zastępcza
                   </label>
-                  <input
+                  <input aria-label="Kancelaria / Instytucja zastępcza"
                     type="text"
                     value={poaAppointee}
                     onChange={(e) => setPoaAppointee(e.target.value)}
@@ -548,7 +548,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Ważne od dnia *
                   </label>
-                  <input
+                  <input aria-label="Ważne od dnia"
                     type="date"
                     required
                     value={poaFrom}
@@ -562,7 +562,7 @@ export default function CorporateGov({
                 <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                   Merytoryczny Zakres Pełnomocnictwa *
                 </label>
-                <textarea
+                <textarea aria-label="Merytoryczny Zakres Pełnomocnictwa"
                   required
                   rows={2}
                   value={poaScope}
@@ -601,7 +601,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Dla kogo (spółka) *
                   </label>
-                  <select
+                  <select aria-label="Dla kogo (spółka)"
                     value={dutyCoId}
                     onChange={(e) => setDutyCoId(e.target.value)}
                     className="w-full text-xs rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none"
@@ -617,7 +617,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Nazwa obowiązku *
                   </label>
-                  <input
+                  <input aria-label="Nazwa obowiązku"
                     type="text"
                     required
                     value={dutyTitle}
@@ -633,7 +633,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Kategoria
                   </label>
-                  <select
+                  <select aria-label="Kategoria"
                     value={dutyCat}
                     onChange={(e) => setDutyCat(e.target.value as any)}
                     className="w-full text-xs rounded p-2 bg-zinc-950 border border-zinc-800 text-white outline-none"
@@ -648,7 +648,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Termin wykonania *
                   </label>
-                  <input
+                  <input aria-label="Termin wykonania"
                     type="date"
                     required
                     value={dutyDue}
@@ -660,7 +660,7 @@ export default function CorporateGov({
                   <label className="block text-[11px] font-semibold text-zinc-400 uppercase mb-1">
                     Częstotliwość
                   </label>
-                  <input
+                  <input aria-label="Częstotliwość"
                     type="text"
                     value={dutyFreq}
                     onChange={(e) => setDutyFreq(e.target.value)}
@@ -864,7 +864,7 @@ export default function CorporateGov({
                         <div className="pt-3 border-t border-zinc-800/20 space-y-2">
                           {isMinutesForm === meet.id ? (
                             <div className="space-y-2">
-                              <textarea
+                              <textarea aria-label="Wpisz treść protokołu/uchwał ze zgromadzenia..."
                                 value={minutesText}
                                 onChange={(e) => setMinutesText(e.target.value)}
                                 placeholder="Wpisz treść protokołu/uchwał ze zgromadzenia..."
