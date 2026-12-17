@@ -167,7 +167,10 @@ export interface Template {
   title: string;
   description: string;
   content: string;
-  category: 'KPA' | 'Korporacyjne' | 'Zgromadzenia';
+  category: 'KPA' | 'KSH' | 'Korporacyjne' | 'Zgromadzenia';
+  code?: string; // numer wzoru, np. KSH-01
+  basis?: string; // podstawa prawna
+  tips?: string; // wskazówki praktyczne – pokazywane obok pisma, nie w jego treści
 }
 
 // S5: rozszerzone role (agent ubezpieczeniowy, księgowa, tylko podgląd)
